@@ -1,0 +1,2398 @@
+/* Video Editor Styles - Isolated for module usage */
+#module-ui-content .video-editor-container {
+    --primary-color: #6366f1;
+    --primary-hover: #5855eb;
+    --secondary-color: #64748b;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --background-color: #f8fafc;
+    --surface-color: #ffffff;
+    --border-color: #e2e8f0;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --light-color: #f1f5f9;
+    --info-bg: #e3f2fd;
+}
+
+/* Dark theme variables for Video Editor */
+.theme-dark #module-ui-content .video-editor-container {
+    --background-color: #1a1a1a;
+    --surface-color: #2d2d2d;
+    --border-color: #555555;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --light-color: #404040;
+    --info-bg: rgba(23, 162, 184, 0.2);
+}
+
+/* Reset styles only within video editor container */
+#module-ui-content .video-editor-container * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Override body styles when inside module */
+#module-ui-content .video-editor-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc !important;
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+}
+
+#module-ui-content .video-editor-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    background: #f8fafc;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Styles - Hidden when loaded as module */
+#module-ui-content .video-editor-container .editor-header {
+    display: none;
+}
+
+#module-ui-content .video-editor-container .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+#module-ui-content .video-editor-container .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#module-ui-content .video-editor-container .logo-section i {
+    font-size: 32px;
+    opacity: 0.9;
+}
+
+#module-ui-content .video-editor-container .logo-section h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+#module-ui-content .video-editor-container .header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+/* Main Content */
+#module-ui-content .video-editor-container .editor-main {
+    flex: 1;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Section Styles */
+#module-ui-content .video-editor-container section {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+#module-ui-content .video-editor-container section:hover {
+    box-shadow: var(--shadow-md);
+}
+
+#module-ui-content .video-editor-container .section-header {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#module-ui-content .video-editor-container .section-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#module-ui-content .video-editor-container .section-header i {
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+/* File Selection Styles */
+#module-ui-content .video-editor-container .file-selection-content {
+    padding: 1.5rem;
+}
+
+/* Tab Navigation Styles */
+#module-ui-content .video-editor-container .tab-navigation {
+    display: flex;
+    margin-bottom: 20px;
+    background: var(--background-color);
+    border-radius: 8px;
+    padding: 4px;
+    border: 1px solid var(--border-color);
+}
+
+#module-ui-content .video-editor-container .tab-button {
+    flex: 1;
+    padding: 12px 20px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+#module-ui-content .video-editor-container .tab-button:hover {
+    background: #f1f5f9;
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+#module-ui-content .video-editor-container .tab-button.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+}
+
+#module-ui-content .video-editor-container .tab-button i {
+    font-size: 16px;
+}
+
+/* Tab Content Styles */
+#module-ui-content .video-editor-container .tab-content {
+    position: relative;
+}
+
+#module-ui-content .video-editor-container .tab-panel {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#module-ui-content .video-editor-container .tab-panel.active {
+    display: block;
+    opacity: 1;
+    animation: fadeIn 0.3s ease;
+}
+
+#module-ui-content .video-editor-container .tab-description {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #e3f2fd;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 4px;
+}
+
+#module-ui-content .video-editor-container .tab-description p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#module-ui-content .video-editor-container .tab-description i {
+    color: var(--primary-color);
+}
+
+#module-ui-content .video-editor-container .selection-mode {
+    margin-bottom: 2rem;
+}
+
+#module-ui-content .video-editor-container .radio-group {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#module-ui-content .video-editor-container .radio-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+#module-ui-content .video-editor-container .radio-container:hover {
+    border-color: var(--primary-color);
+    background: #f8fafc;
+}
+
+#module-ui-content .video-editor-container .radio-container input[type="radio"] {
+    margin: 0;
+    accent-color: var(--primary-color);
+}
+
+#module-ui-content .video-editor-container .radio-checkmark {
+    display: none;
+}
+
+#module-ui-content .video-editor-container .radio-container .radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+#module-ui-content .video-editor-container .radio-container .radio-label i {
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+#module-ui-content .video-editor-container .radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--surface-color);
+}
+
+#module-ui-content .video-editor-container .radio-option:hover {
+    border-color: var(--primary-color);
+    background-color: #f8faff;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+#module-ui-content .video-editor-container .radio-option input[type="radio"] {
+    display: none;
+}
+
+#module-ui-content .video-editor-container .radio-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+#module-ui-content .video-editor-container .radio-option input[type="radio"]:checked + .radio-custom {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+}
+
+#module-ui-content .video-editor-container .radio-option input[type="radio"]:checked + .radio-custom::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+#module-ui-content .video-editor-container .radio-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+#module-ui-content .video-editor-container .radio-label i {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+#module-ui-content .video-editor-container .radio-option small {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    display: block;
+}
+
+#module-ui-content .video-editor-container .file-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#module-ui-content .video-editor-container .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+#module-ui-content .video-editor-container .input-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+#module-ui-content .video-editor-container .file-input-wrapper {
+    display: flex;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+
+#module-ui-content .video-editor-container .file-input-wrapper input[type="text"] {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+#module-ui-content .video-editor-container .file-input-wrapper input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    background: #fefefe;
+}
+
+#module-ui-content .video-editor-container .file-input-wrapper input[type="text"]:read-only {
+    background: #f8fafc;
+    color: var(--text-secondary);
+}
+
+#module-ui-content .video-editor-container input[type="number"], input[type="range"], select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+#module-ui-content .video-editor-container input[type="number"]:focus, #module-ui-content .video-editor-container select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+#module-ui-content .video-editor-container input[type="range"] {
+    -webkit-appearance: none;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 3px;
+    border: none;
+}
+
+#module-ui-content .video-editor-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+#module-ui-content .video-editor-container input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Watermark Type Selection Styles */
+#module-ui-content .video-editor-container .watermark-type-selection {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--light-color);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+}
+
+#module-ui-content .video-editor-container .watermark-type-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface-color);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+#module-ui-content .video-editor-container .watermark-type-option:hover {
+    border-color: var(--primary-color);
+    background: var(--light-color);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+#module-ui-content .video-editor-container .watermark-type-option.active {
+    border-color: var(--primary-color);
+    background: rgba(99, 102, 241, 0.05);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+#module-ui-content .video-editor-container .watermark-type-option input[type="radio"] {
+    margin: 0;
+    accent-color: var(--primary-color);
+}
+
+#module-ui-content .video-editor-container .watermark-type-option i {
+    font-size: 1.1em;
+    color: var(--primary-color);
+}
+
+/* Watermark Options Styles */
+#module-ui-content .video-editor-container .watermark-options {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+#module-ui-content .video-editor-container .watermark-options.active {
+    display: block;
+}
+
+#module-ui-content .video-editor-container .text-watermark-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+#module-ui-content .video-editor-container .text-watermark-options .input-group {
+    margin-bottom: 0;
+}
+
+#module-ui-content .video-editor-container .text-watermark-options input[type="text"],
+#module-ui-content .video-editor-container .text-watermark-options input[type="number"],
+#module-ui-content .video-editor-container .text-watermark-options input[type="color"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+#module-ui-content .video-editor-container .text-watermark-options input[type="color"] {
+    height: 42px;
+    padding: 0.25rem;
+    cursor: pointer;
+}
+
+#module-ui-content .video-editor-container .text-watermark-options input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Size Control Styles */
+#module-ui-content .video-editor-container .size-control {
+    margin-bottom: 1rem;
+}
+
+#module-ui-content .video-editor-container .size-control .input-group {
+    margin-bottom: 0.5rem;
+}
+
+#module-ui-content .video-editor-container .size-control .range-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+#module-ui-content .video-editor-container .size-control .range-value {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* Common Watermark Controls */
+#module-ui-content .video-editor-container .common-watermark-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+#module-ui-content .video-editor-container .common-watermark-controls .input-group {
+    margin-bottom: 0;
+}
+
+/* Watermark Position Options */
+#module-ui-content .video-editor-container .position-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+    align-items: center;
+}
+
+#module-ui-content .video-editor-container .position-options .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.85em;
+    min-width: fit-content;
+    white-space: nowrap;
+}
+
+#module-ui-content .video-editor-container .position-options .radio-option:hover {
+    background: var(--light-color);
+    border-color: var(--primary-color);
+}
+
+#module-ui-content .video-editor-container .position-options .radio-option input[type="radio"] {
+    margin: 0;
+    accent-color: var(--primary-color);
+}
+
+#module-ui-content .video-editor-container .position-options .radio-option input[type="radio"]:checked + span {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button Styles */
+#module-ui-content .video-editor-container .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    color: #1e293b;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+#module-ui-content .video-editor-container .btn:hover {
+    background: #f8fafc;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+#module-ui-content .video-editor-container .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+#module-ui-content .video-editor-container .btn-primary {
+    background: #6366f1;
+    color: white;
+    border-color: #6366f1;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+#module-ui-content .video-editor-container .btn-primary:hover:not(:disabled) {
+    background: #5855eb;
+    border-color: #5855eb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+#module-ui-content .video-editor-container .btn-secondary {
+    background: #64748b;
+    color: white;
+    border-color: #64748b;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+#module-ui-content .video-editor-container .btn-secondary:hover:not(:disabled) {
+    background: #475569;
+    border-color: #475569;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+#module-ui-content .video-editor-container .btn-success {
+    background: #10b981;
+    color: white;
+    border-color: #10b981;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+#module-ui-content .video-editor-container .btn-success:hover:not(:disabled) {
+    background: #059669;
+    border-color: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+#module-ui-content .video-editor-container .btn-danger {
+    background: #ef4444;
+    color: white;
+    border-color: #ef4444;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+#module-ui-content .video-editor-container .btn-danger:hover:not(:disabled) {
+    background: #dc2626;
+    border-color: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+#module-ui-content .video-editor-container .btn-browse {
+    background: #6366f1;
+    color: white;
+    border-color: #6366f1;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    min-width: 120px;
+}
+
+#module-ui-content .video-editor-container .btn-browse:hover:not(:disabled) {
+    background: #5855eb;
+    border-color: #5855eb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+#module-ui-content .video-editor-container .btn-help {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+}
+
+#module-ui-content .video-editor-container .btn-help:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+#module-ui-content .video-editor-container .btn-clear {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+}
+
+#module-ui-content .video-editor-container .btn-clear:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+#module-ui-content .video-editor-container .btn-large {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#module-ui-content .video-editor-container .btn-preset {
+    background: var(--surface-color);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+#module-ui-content .video-editor-container .btn-preset:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Operations Grid */
+#module-ui-content .video-editor-container .operations-section {
+    margin-bottom: 20px;
+}
+
+#module-ui-content .video-editor-container .operations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+}
+
+#module-ui-content .video-editor-container .operation-card {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#module-ui-content .video-editor-container .operation-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-hover));
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+}
+
+#module-ui-content .video-editor-container .operation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+#module-ui-content .video-editor-container .operation-card:hover::before {
+    transform: scaleX(1);
+}
+
+#module-ui-content .video-editor-container .operation-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: white;
+    font-size: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+#module-ui-content .video-editor-container .operation-content h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+#module-ui-content .video-editor-container .operation-content p {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+}
+
+#module-ui-content .video-editor-container .operation-options {
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    background: var(--light-color);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#module-ui-content .video-editor-container .volume-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background: var(--surface-color);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+#module-ui-content .video-editor-container .aspect-ratio-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#module-ui-content .video-editor-container .aspect-ratio-selector label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+    min-width: 100px;
+}
+
+#module-ui-content .video-editor-container .aspect-ratio-selector select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+#module-ui-content .video-editor-container .resolution-presets {
+    margin-bottom: 15px;
+}
+
+#module-ui-content .video-editor-container .resolution-presets label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+#module-ui-content .video-editor-container .preset-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#module-ui-content .video-editor-container .dimension-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#module-ui-content .video-editor-container .dimension-inputs input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    background: var(--surface-color);
+}
+
+#module-ui-content .video-editor-container .dimension-separator {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 1.1em;
+}
+
+#module-ui-content .video-editor-container .preset-dimensions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+#module-ui-content .video-editor-container .opacity-control,
+#module-ui-content .video-editor-container .position-control,
+#module-ui-content .video-editor-container .duration-input,
+#module-ui-content .video-editor-container .framerate-input,
+#module-ui-content .video-editor-container .volume-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#module-ui-content .video-editor-container .opacity-control label,
+#module-ui-content .video-editor-container .position-control label,
+#module-ui-content .video-editor-container .volume-control label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#module-ui-content .video-editor-container .opacity-control input[type="range"],
+#module-ui-content .video-editor-container .volume-control input[type="range"] {
+    flex: 1;
+    margin: 0 10px;
+}
+
+#module-ui-content .video-editor-container .opacity-control span,
+#module-ui-content .video-editor-container .volume-control span {
+    font-weight: 600;
+    color: var(--primary-color);
+    min-width: 30px;
+}
+
+#module-ui-content .video-editor-container .position-control select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    background: var(--surface-color);
+    color: var(--text-primary);
+}
+
+#module-ui-content .video-editor-container .duration-input input,
+#module-ui-content .video-editor-container .framerate-input input {
+    width: 120px;
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 14px;
+}
+
+#module-ui-content .video-editor-container .duration-input span,
+#module-ui-content .video-editor-container .framerate-input span {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+#module-ui-content .video-editor-container .operation-btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* Processing Section */
+#module-ui-content .video-editor-container .processing-content {
+    padding: 2rem;
+    text-align: center;
+}
+
+#module-ui-content .video-editor-container .process-controls {
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#module-ui-content .video-editor-container #reset-settings {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#module-ui-content .video-editor-container #reset-settings:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#module-ui-content .video-editor-container .progress-container {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+#module-ui-content .video-editor-container .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+#module-ui-content .video-editor-container #progress-percentage {
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+#module-ui-content .video-editor-container .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+#module-ui-content .video-editor-container .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+#module-ui-content .video-editor-container .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+#module-ui-content .video-editor-container .processing-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+#module-ui-content .video-editor-container .detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+}
+
+#module-ui-content .video-editor-container .detail-item span:first-child {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+#module-ui-content .video-editor-container .detail-item span:last-child {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Results Section */
+#module-ui-content .video-editor-container .results-content {
+    padding: 2rem;
+}
+
+#module-ui-content .video-editor-container .results-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+#module-ui-content .video-editor-container .summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--surface-color);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+#module-ui-content .video-editor-container .summary-item:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+#module-ui-content .video-editor-container .summary-item i {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+#module-ui-content .video-editor-container .text-success {
+    color: var(--success-color);
+}
+
+#module-ui-content .video-editor-container .text-error {
+    color: var(--danger-color);
+}
+
+#module-ui-content .video-editor-container .results-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Modal Styles */
+#module-ui-content .video-editor-container .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+#module-ui-content .video-editor-container .modal.show {
+    display: flex;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#module-ui-content .video-editor-container .modal-content {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    max-width: 700px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+}
+
+#module-ui-content .video-editor-container .modal-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+#module-ui-content .video-editor-container .modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#module-ui-content .video-editor-container .modal-close {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+}
+
+#module-ui-content .video-editor-container .modal-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+#module-ui-content .video-editor-container .modal-body {
+    padding: 2rem;
+}
+
+/* Help Content */
+#module-ui-content .video-editor-container .help-content {
+    line-height: 1.6;
+}
+
+#module-ui-content .video-editor-container .help-content h4 {
+    color: var(--primary-color);
+    margin: 1.5rem 0 1rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+#module-ui-content .video-editor-container .help-content h4:first-child {
+    margin-top: 0;
+}
+
+#module-ui-content .video-editor-container .help-content ul {
+    margin: 0 0 1rem 0;
+    padding-left: 1.5rem;
+}
+
+#module-ui-content .video-editor-container .help-content li {
+    margin-bottom: 0.5rem;
+}
+
+#module-ui-content .video-editor-container .help-content kbd {
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    font-family: 'Consolas', 'Monaco', monospace;
+    box-shadow: var(--shadow-sm);
+}
+
+#module-ui-content .video-editor-container kbd {
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    #module-ui-content .video-editor-container .operations-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    #module-ui-content .video-editor-container .editor-main {
+        padding: 1rem;
+        gap: 1rem;
+    }
+    
+    #module-ui-content .video-editor-container .operations-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    
+    #module-ui-content .video-editor-container .file-selection-content {
+        padding: 1rem;
+    }
+    
+    #module-ui-content .video-editor-container .radio-group {
+        grid-template-columns: 1fr;
+    }
+    
+    #module-ui-content .video-editor-container .file-input-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+    
+    #module-ui-content .video-editor-container .process-controls {
+        flex-direction: column;
+    }
+    
+    #module-ui-content .video-editor-container .results-actions {
+        flex-direction: column;
+    }
+    
+    #module-ui-content .video-editor-container .modal-content {
+        width: 95%;
+        margin: 1rem;
+    }
+    
+    #module-ui-content .video-editor-container .modal-body {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #module-ui-content .video-editor-container .editor-main {
+        padding: 0.75rem;
+        gap: 0.75rem;
+    }
+    
+    #module-ui-content .video-editor-container .btn {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.8rem;
+    }
+    
+    #module-ui-content .video-editor-container .operation-card {
+        padding: 1rem;
+    }
+    
+    #module-ui-content .video-editor-container .operation-icon {
+        width: 48px;
+        height: 48px;
+    }
+    
+    #module-ui-content .video-editor-container .operations-grid {
+        padding: 0.75rem;
+    }
+    
+    #module-ui-content .video-editor-container .file-selection-content {
+        padding: 0.75rem;
+    }
+}
+
+/* Utility Classes */
+#module-ui-content .video-editor-container .text-center {
+    text-align: center;
+}
+
+#module-ui-content .video-editor-container .text-left {
+    text-align: left;
+}
+
+#module-ui-content .video-editor-container .text-right {
+    text-align: right;
+}
+
+#module-ui-content .video-editor-container .mb-0 {
+    margin-bottom: 0;
+}
+
+#module-ui-content .video-editor-container .mb-1 {
+    margin-bottom: 0.5rem;
+}
+
+#module-ui-content .video-editor-container .mb-2 {
+    margin-bottom: 1rem;
+}
+
+#module-ui-content .video-editor-container .mb-3 {
+    margin-bottom: 1.5rem;
+}
+
+#module-ui-content .video-editor-container .mt-0 {
+    margin-top: 0;
+}
+
+#module-ui-content .video-editor-container .mt-1 {
+    margin-top: 0.5rem;
+}
+
+#module-ui-content .video-editor-container .mt-2 {
+    margin-top: 1rem;
+}
+
+#module-ui-content .video-editor-container .mt-3 {
+    margin-top: 1.5rem;
+}
+
+#module-ui-content .video-editor-container .hidden {
+    display: none;
+}
+
+#module-ui-content .video-editor-container .visible {
+    display: block;
+}
+
+#module-ui-content .video-editor-container .flex {
+    display: flex;
+}
+
+#module-ui-content .video-editor-container .flex-column {
+    flex-direction: column;
+}
+
+#module-ui-content .video-editor-container .flex-center {
+    justify-content: center;
+    align-items: center;
+}
+
+#module-ui-content .video-editor-container .flex-between {
+    justify-content: space-between;
+}
+
+#module-ui-content .video-editor-container .flex-wrap {
+    flex-wrap: wrap;
+}
+
+#module-ui-content .video-editor-container .w-100 {
+    width: 100%;
+}
+
+#module-ui-content .video-editor-container .h-100 {
+    height: 100%;
+}
+
+#module-ui-content .video-editor-container .fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Loading States */
+#module-ui-content .video-editor-container .btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+#module-ui-content .video-editor-container .btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    color: white;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Disabled States */
+#module-ui-content .video-editor-container .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+#module-ui-content .video-editor-container .btn:disabled:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Focus States */
+#module-ui-content .video-editor-container .btn:focus,
+#module-ui-content .video-editor-container input:focus,
+#module-ui-content .video-editor-container select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Selection States */
+#module-ui-content .video-editor-container ::selection {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Scrollbar Styling */
+#module-ui-content .video-editor-container ::-webkit-scrollbar {
+    width: 8px;
+}
+
+#module-ui-content .video-editor-container ::-webkit-scrollbar-track {
+    background: var(--light-color);
+}
+
+#module-ui-content .video-editor-container ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+#module-ui-content .video-editor-container ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Option Row Layout */
+#module-ui-content .video-editor-container .option-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* Option Row specific styles removed - now using unified checkbox styles */
+
+/* Checkbox Styles for Operations */
+#module-ui-content .video-editor-container .operation-checkbox {
+    margin-top: 15px;
+}
+
+/* Unified Checkbox Styles - applies to both option-row and operation checkboxes */
+#module-ui-content .video-editor-container .checkbox-container {
+    display: flex !important;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    background: var(--light-color);
+    border: 1px solid var(--border-color);
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    min-height: 48px;
+    user-select: none;
+    gap: 12px;
+}
+
+#module-ui-content .video-editor-container .checkbox-container:hover {
+    background: var(--info-bg);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#module-ui-content .video-editor-container .checkbox-container.checked {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+#module-ui-content .video-editor-container .checkbox-container.checked:hover {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0.1) 100%);
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+}
+
+#module-ui-content .video-editor-container .checkbox-container input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 20px;
+    width: 20px;
+    margin: 0;
+    z-index: 1;
+}
+
+#module-ui-content .video-editor-container .checkmark {
+    width: 20px !important;
+    height: 20px !important;
+    border: 2px solid var(--border-color) !important;
+    border-radius: 4px;
+    margin-right: 0;
+    position: relative;
+    transition: all 0.2s ease;
+    background: var(--surface-color) !important;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1;
+}
+
+#module-ui-content .video-editor-container .checkbox-container:hover .checkmark {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+#module-ui-content .video-editor-container .checkbox-container input[type="checkbox"]:checked + .checkmark {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+#module-ui-content .video-editor-container .checkbox-container input[type="checkbox"]:checked + .checkmark::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 10px;
+    border: solid var(--surface-color);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+    display: block;
+}
+
+#module-ui-content .video-editor-container .checkbox-label {
+    flex: 1;
+    user-select: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin-left: 0;
+    vertical-align: middle;
+}
+
+#module-ui-content .video-editor-container .checkbox-container input[type="checkbox"]:checked ~ .checkbox-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+#module-ui-content .video-editor-container .checkbox-container.checked .checkbox-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Ensure proper stacking order and clickability */
+#module-ui-content .video-editor-container .checkbox-container .checkmark,
+#module-ui-content .video-editor-container .checkbox-container .checkbox-label {
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* Additional CSS to ensure checkbox visibility */
+#module-ui-content .video-editor-container .option-row {
+    z-index: 10 !important;
+    position: relative !important;
+}
+
+#module-ui-content .video-editor-container .operation-checkbox {
+    z-index: 10 !important;
+    position: relative !important;
+}
+
+/* Force visibility for all checkbox elements */
+#module-ui-content .video-editor-container .checkbox-container,
+#module-ui-content .video-editor-container .checkbox-container *,
+#module-ui-content .video-editor-container .option-row .checkbox-container,
+#module-ui-content .video-editor-container .option-row .checkbox-container * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#module-ui-content .video-editor-container .checkbox-container {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+}
+
+#module-ui-content .video-editor-container .checkbox-container input[type="checkbox"] {
+    display: block !important;
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    left: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 2 !important;
+    cursor: pointer !important;
+}
+
+/* Override global CSS conflicts */
+#module-ui-content .video-editor-container .checkmark {
+    display: block !important;
+    flex-shrink: 0;
+}
+
+#module-ui-content .video-editor-container .checkbox-label {
+    display: block !important;
+    flex: 1;
+}
+
+/* Ensure checkbox functionality works */
+#module-ui-content .video-editor-container .checkbox-container input[type="checkbox"]:checked + .checkmark {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+#module-ui-content .video-editor-container .checkbox-container input[type="checkbox"]:checked + .checkmark::after {
+    display: block !important;
+    content: '' !important;
+    position: absolute !important;
+    left: 6px !important;
+    top: 2px !important;
+    width: 6px !important;
+    height: 10px !important;
+    border: solid var(--surface-color) !important;
+    border-width: 0 3px 3px 0 !important;
+    transform: rotate(45deg) !important;
+}
+
+/* Modal Styles for Metadata Display */
+#module-ui-content .video-editor-container .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+#module-ui-content .video-editor-container .modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#module-ui-content .video-editor-container .modal-content {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#module-ui-content .video-editor-container .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+    background-color: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+}
+
+#module-ui-content .video-editor-container .modal-title {
+    margin: 0;
+    color: #333;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+#module-ui-content .video-editor-container .modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+#module-ui-content .video-editor-container .modal-close:hover {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+#module-ui-content .video-editor-container .modal-body {
+    padding: 20px;
+}
+
+#module-ui-content .video-editor-container .modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #e9ecef;
+    background-color: #f8f9fa;
+    border-radius: 0 0 8px 8px;
+    text-align: right;
+}
+
+/* Metadata Content Styles */
+#module-ui-content .video-editor-container .metadata-content {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#module-ui-content .video-editor-container .metadata-content h5 {
+    color: #495057;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+}
+
+#module-ui-content .video-editor-container .metadata-content h5:first-child {
+    margin-top: 0;
+}
+
+#module-ui-content .video-editor-container .metadata-content .table {
+    margin-bottom: 0;
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#module-ui-content .video-editor-container .metadata-content .table td {
+    padding: 8px 12px;
+    border-top: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+#module-ui-content .video-editor-container .metadata-content .table td:first-child {
+    background-color: #f8f9fa;
+    font-weight: 500;
+    width: 30%;
+    color: #495057;
+}
+
+#module-ui-content .video-editor-container .metadata-content .table td:last-child {
+    color: #212529;
+    font-family: 'Courier New', monospace;
+}
+
+/* Button Styles for Modal */
+#module-ui-content .video-editor-container .btn {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: all 0.15s ease-in-out;
+}
+
+#module-ui-content .video-editor-container .btn-secondary {
+    color: white;
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+#module-ui-content .video-editor-container .btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+#module-ui-content .video-editor-container .btn-primary {
+    color: white;
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+#module-ui-content .video-editor-container .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+}
+
+#module-ui-content .video-editor-container .btn-success {
+    color: white;
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+#module-ui-content .video-editor-container .btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+/* Theme-specific fixes for Video Editor */
+.theme-dark #module-ui-content .video-editor-container {
+    background-color: #1a1a1a !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container section {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .section-header {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .section-header h2 {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .section-header p {
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .form-group label {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .form-control {
+    background: #404040 !important;
+    border-color: #555555 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .form-control:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .form-control::placeholder {
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .checkbox-container label {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .checkmark {
+    background-color: #404040 !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .checkbox-container input[type="checkbox"]:checked + .checkmark {
+    background-color: #6366f1 !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .modal-content {
+    background-color: #2d2d2d !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .modal-header {
+    background-color: #404040 !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .modal-title {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .modal-close {
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .modal-close:hover {
+    background-color: #555555 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .modal-footer {
+    background-color: #404040 !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .metadata-content h5 {
+    color: #ffffff !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .metadata-content .table {
+    background-color: #2d2d2d !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .metadata-content .table td {
+    border-color: #404040 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .metadata-content .table td:first-child {
+    background-color: #404040 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .metadata-content .table td:last-child {
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .summary-item {
+    background: #404040 !important;
+    border-color: #555555 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .progress-bar {
+    background-color: #404040 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .progress-fill {
+    background: linear-gradient(90deg, #6366f1, #5855eb) !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .alert {
+    background: #404040 !important;
+    border-color: #555555 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .alert.alert-info {
+    background: rgba(23, 162, 184, 0.2) !important;
+    color: #17a2b8 !important;
+    border-color: rgba(23, 162, 184, 0.4) !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .alert.alert-warning {
+    background: rgba(255, 193, 7, 0.2) !important;
+    color: #ffc107 !important;
+    border-color: rgba(255, 193, 7, 0.4) !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .alert.alert-danger {
+    background: rgba(220, 53, 69, 0.2) !important;
+    color: #dc3545 !important;
+    border-color: rgba(220, 53, 69, 0.4) !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .alert.alert-success {
+    background: rgba(40, 167, 69, 0.2) !important;
+    color: #28a745 !important;
+    border-color: rgba(40, 167, 69, 0.4) !important;
+}
+
+/* Theme-specific fixes for Video Operations */
+.theme-dark #module-ui-content .video-editor-container .operation-options {
+    background: #404040 !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .volume-controls {
+    background: #404040 !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .aspect-ratio-selector select {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .aspect-ratio-selector select option {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .dimension-inputs input {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .dimension-inputs input::placeholder {
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .opacity-control label,
+.theme-dark #module-ui-content .video-editor-container .position-control label,
+.theme-dark #module-ui-content .video-editor-container .volume-control label {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .aspect-ratio-selector label,
+.theme-dark #module-ui-content .video-editor-container .resolution-presets label {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .position-control select {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .position-control select option {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .duration-input input,
+.theme-dark #module-ui-content .video-editor-container .framerate-input input {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .duration-input input::placeholder,
+.theme-dark #module-ui-content .video-editor-container .framerate-input input::placeholder {
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .duration-input span,
+.theme-dark #module-ui-content .video-editor-container .framerate-input span {
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .radio-group .radio-container .radio-label {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .radio-checkmark {
+    background-color: #404040 !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .radio-container input[type="radio"]:checked + .radio-checkmark {
+    background-color: #6366f1 !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .radio-container input[type="radio"]:checked + .radio-checkmark::after {
+    background-color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .operation-checkbox .checkbox-label {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .option-row .checkbox-label {
+    color: #ffffff !important;
+}
+
+/* Theme-specific fixes for File Input and Browse Buttons */
+.theme-dark #module-ui-content .video-editor-container .file-input-wrapper input[type="text"] {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .file-input-wrapper input[type="text"]:focus {
+    background: #404040 !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .file-input-wrapper input[type="text"]:read-only {
+    background: #2d2d2d !important;
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .btn {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .btn:hover {
+    background: #555555 !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .btn-browse {
+    background: #6366f1 !important;
+    color: #ffffff !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .btn-browse:hover {
+    background: #5855eb !important;
+    border-color: #5855eb !important;
+}
+
+/* Theme-specific fixes for Tab Navigation */
+.theme-dark #module-ui-content .video-editor-container .tab-navigation {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .tab-button {
+    background: #404040 !important;
+    color: #b3b3b3 !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .tab-button:hover {
+    background: #555555 !important;
+    color: #ffffff !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .tab-button.active {
+    background: #6366f1 !important;
+    color: #ffffff !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .tab-description {
+    background: rgba(99, 102, 241, 0.2) !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .tab-description p {
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .input-group label {
+    color: #ffffff !important;
+}
+
+/* Theme-specific fixes for Range Inputs */
+.theme-dark #module-ui-content .video-editor-container input[type="range"] {
+    background: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container input[type="range"]::-webkit-slider-thumb {
+    background: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container input[type="range"]::-moz-range-thumb {
+    background: #6366f1 !important;
+}
+
+/* Theme-specific fixes for Number Inputs and Selects */
+.theme-dark #module-ui-content .video-editor-container input[type="number"],
+.theme-dark #module-ui-content .video-editor-container select {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container input[type="number"]:focus,
+.theme-dark #module-ui-content .video-editor-container select:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container select option {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+/* Theme-specific fixes for Watermark Controls */
+.theme-dark #module-ui-content .video-editor-container .watermark-type-selection {
+    background: #404040 !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .watermark-type-option {
+    background: #2d2d2d !important;
+    border-color: #555555 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .watermark-type-option:hover {
+    background: #404040 !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .watermark-type-option.active {
+    background: rgba(99, 102, 241, 0.2) !important;
+    border-color: #6366f1 !important;
+    color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .text-watermark-options input[type="text"],
+.theme-dark #module-ui-content .video-editor-container .text-watermark-options input[type="number"],
+.theme-dark #module-ui-content .video-editor-container .text-watermark-options input[type="color"] {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .text-watermark-options input:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .size-control .range-display {
+    color: #b3b3b3 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .common-watermark-controls {
+    border-color: #555555 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .position-options .radio-option {
+    background: #404040 !important;
+    border-color: #555555 !important;
+    color: #ffffff !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .position-options .radio-option:hover {
+    background: #555555 !important;
+    border-color: #6366f1 !important;
+}
+
+.theme-dark #module-ui-content .video-editor-container .position-options .radio-option input[type="radio"]:checked + span {
+    color: #6366f1 !important;
+}

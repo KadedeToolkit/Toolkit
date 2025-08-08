@@ -1,0 +1,152 @@
+{
+  "name": "kadede-toolkit-launcher",
+  "version": "1.0.2",
+  "description": "KaDeDe Toolkit - Main Launcher for All Tools",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "dist": "electron-builder --publish=never",
+    "dist-safe": "node scripts/build-distribution.js",
+    "publish": "electron-builder --publish=always",
+    "publish-draft": "electron-builder --publish=onTagOrDraft",
+    "release": "npm run build && electron-builder --publish=always",
+    "release-safe": "node scripts/build-distribution.js && npm run publish",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "rimraf dist build",
+    "postinstall": "electron-builder install-app-deps",
+    "security-audit": "npm audit --audit-level=high",
+    "verify-build": "node scripts/verify-distribution.js"
+  },
+  "author": "KaDeDe",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^25.3.1",
+    "electron-builder": "^22.14.13",
+    "electron-reload": "^2.0.0-alpha.1",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-prettier": "^5.5.0",
+    "prettier": "^3.6.0",
+    "rimraf": "^5.0.5"
+  },
+  "dependencies": {
+    "@bochilteam/scraper-facebook": "^5.0.0",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "axios": "^1.11.0",
+    "cheerio": "^1.1.2",
+    "csv-stringify": "^6.4.4",
+    "csv-writer": "^1.6.0",
+    "electron-log": "^5.4.1",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.6.2",
+    "fbscrape": "^0.0.5",
+    "fbvideos": "^1.0.2",
+    "firebase-admin": "^13.4.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "instagram-nodejs-without-api": "^1.2.0",
+    "instagram-private-api": "^1.46.1",
+    "instagram-url-direct": "^2.0.7",
+    "instagram-web-api": "^2.2.2",
+    "lodash": "^4.17.21",
+    "moment": "^2.29.4",
+    "node-fetch": "^2.7.0",
+    "puppeteer": "^21.5.0",
+    "re2": "^1.22.1",
+    "sanitize-filename": "^1.6.3",
+    "scraper-instagram": "^1.0.17",
+    "sqlite3": "^5.1.7",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0",
+    "winston-daily-rotate-file": "^4.7.1",
+    "xlsx": "^0.18.5",
+    "youtube-dl-exec": "^3.0.22"
+  },
+  "build": {
+    "appId": "com.kadede.toolkit-launcher",
+    "productName": "KaDeDe Toolkit Launcher",
+    "icon": "assets/icon.png",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!**/node_modules/*.d.ts",
+      "!**/node_modules/.bin",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!.editorconfig",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+      "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+      "!**/{appveyor.yml,.travis.yml,circle.yml}",
+      "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}",
+      "!dist/win-unpacked/**",
+      "!dist/win-ia32-unpacked/**",
+      "!**/*.blockmap",
+      "!**/builder-*.yml",
+      "!**/builder-*.yaml",
+      "firebase-*.js",
+      "preload.js",
+      "renderer.js",
+      "main.js",
+      "index.html",
+      "firebase-config.json"
+    ],
+    "extraFiles": [],
+    "extraResources": [
+      {
+        "from": "node_modules/@ffmpeg-installer",
+        "to": "ffmpeg-installer",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "node_modules/@ffprobe-installer",
+        "to": "ffprobe-installer",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/@ffmpeg-installer/**/*",
+      "node_modules/@ffprobe-installer/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KaDeDe Toolkit",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "menuCategory": "Utilities"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "KadedeToolkit",
+      "repo": "Toolkit",
+      "releaseType": "release"
+    }
+  }
+}

@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; media-src 'self' data: blob:;">
+    <title>KaDeDe Toolkit Launcher</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Custom Title Bar -->
+        <header class="title-bar">
+            <div class="title-bar-left">
+                <div class="app-logo">
+                    <img src="./assets/logo-small.png" alt="Logo" class="logo-image">
+                    <span>KaDeDe Toolkit</span>
+                </div>
+            </div>
+            <div class="title-bar-right">
+
+                <button class="title-btn" id="minimize-btn">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="title-btn" id="maximize-btn">
+                    <i class="fas fa-square"></i>
+                </button>
+                <button class="title-btn close-btn" id="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar compact">
+                <div class="user-section compact">
+                    <div class="user-avatar compact" id="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info compact" id="user-info">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-status">Not logged in</div>
+                    </div>
+                    <button class="btn-login compact" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </div>
+
+                <nav class="nav-menu">
+                    <div class="nav-section">
+                        <h3>Tools</h3>
+                        <ul class="nav-list">
+                            <li class="nav-item active" data-section="dashboard">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </li>
+                            <li class="nav-item" data-section="tools">
+                                <i class="fas fa-tools"></i>
+                                <span>My Tools</span>
+                            </li>
+                            <li class="nav-item" data-section="user-management" data-permission="user_management">
+                                <i class="fas fa-users"></i>
+                                <span>User Management</span>
+                            </li>
+                            <li class="nav-item" data-section="settings" data-permission="settings">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Login Required Message -->
+                <div class="login-required-message" id="login-required-message" style="display: none;">
+                    <div class="login-message-content">
+                        <i class="fas fa-lock"></i>
+                        <h2>Login Required</h2>
+                        <p>Please login to access this feature</p>
+                        <button class="btn-primary" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Section -->
+                <section class="content-section active" id="dashboard-section">
+                    <div class="section-header">
+                        <div class="brand-section">
+                            <img src="./assets/Logo 1.png" alt="KaDeDe Logo" class="brand-logo">
+                            <div class="brand-text">
+                                <h1>Dashboard</h1>
+                                <p>Selamat datang di KaDeDe Toolkit Launcher</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="available-tools">3</h3>
+                                <p>Available Tools</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="launched-today">0</h3>
+                                <p>Launched Today</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="last-used">Never</h3>
+                                <p>Last Used</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h2>Quick Actions</h2>
+                        <div class="action-grid">
+                            <button class="action-card" data-action="launch-cloud-uploader" data-permission="cloud_uploader">
+                                <div class="action-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="action-info">
+                                    <h3>Cloud Uploader</h3>
+                                    <p>Upload files to cloud platforms</p>
+                                </div>
+                                <div class="action-status" id="cloud-status">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </button>
+
+                            <button class="action-card" data-action="launch-instagram-downloader" data-permission="instagram_downloader">
+                                <div class="action-icon">
+                                    <i class="fab fa-instagram"></i>
+                                </div>
+                                <div class="action-info">
+                                    <h3>Instagram Downloader</h3>
+                                    <p>Download Instagram content</p>
+                                </div>
+                                <div class="action-status" id="instagram-status">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </button>
+
+                            <button class="action-card" data-action="launch-rewriter" data-permission="rewriter">
+                                <div class="action-icon">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="action-info">
+                                    <h3>KaDeDe ReWriter</h3>
+                                    <p>AI-powered text rewriting tool</p>
+                                </div>
+                                <div class="action-status" id="rewriter-status">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </button>
+
+                            <button class="action-card" data-action="launch-video-editor" data-permission="video_editor">
+                                <div class="action-icon">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <div class="action-info">
+                                    <h3>Video Editor</h3>
+                                    <p>Professional video editing suite</p>
+                                </div>
+                                <div class="action-status development">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </button>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tools Section -->
+                <section class="content-section" id="tools-section">
+                    <div class="section-header">
+                        <h1>My Tools</h1>
+                        <p>Manage and launch your applications</p>
+                    </div>
+
+                    <div class="tools-list">
+                        <div class="tool-item" data-tool="cloud-uploader" data-permission="cloud_uploader">
+                            <div class="tool-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h3>Cloud Uploader</h3>
+                                <p>Upload files to multiple cloud platforms</p>
+                                <span class="tool-version">v1.2.0</span>
+                            </div>
+                            <div class="tool-status" id="cloud-tool-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="tool-actions">
+                                <button class="btn-primary compact" data-action="launch-cloud-uploader" data-permission="cloud_uploader">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="tool-item" data-tool="rewriter" data-permission="rewriter">
+                            <div class="tool-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h3>KaDeDe ReWriter</h3>
+                                <p>AI-powered text rewriting and generation</p>
+                                <span class="tool-version">v1.0.0</span>
+                            </div>
+                            <div class="tool-status" id="rewriter-tool-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="tool-actions">
+                                <button class="btn-primary compact" data-action="launch-rewriter" data-permission="rewriter">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="tool-item" data-tool="text-to-image-generator" data-permission="text_to_image_generator">
+                            <div class="tool-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h3>Text to Image Generator</h3>
+                                <p>Generate images from text using AI technology</p>
+                                <span class="tool-version">v1.0.0</span>
+                            </div>
+                            <div class="tool-status" id="text-to-image-tool-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="tool-actions">
+                                <button class="btn-primary compact" data-action="launch-text-to-image-generator" data-permission="text_to_image_generator">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="tool-item" data-tool="video-editor" data-permission="video_editor">
+                            <div class="tool-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h3>Video Editor</h3>
+                                <p>Professional video editing with cutting-edge features</p>
+                                <span class="tool-version">v1.0.0</span>
+                            </div>
+                            <div class="tool-status development" id="video-editor-tool-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="tool-actions">
+                                <button class="btn-primary compact" data-action="launch-video-editor" data-permission="video_editor">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="tool-item" data-tool="instagram-downloader" data-permission="instagram_downloader">
+                            <div class="tool-icon">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h3>Instagram Downloader</h3>
+                                <p>Download Instagram posts, reels, and stories</p>
+                                <span class="tool-version">v1.0.0</span>
+                            </div>
+                            <div class="tool-status" id="instagram-tool-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="tool-actions">
+                                <button class="btn-primary compact" data-action="launch-instagram-downloader" data-permission="instagram_downloader">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="tool-item" data-tool="pinterest-downloader" data-permission="pinterest_downloader">
+                            <div class="tool-icon">
+                                <i class="fab fa-pinterest"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h3>Pinterest Downloader</h3>
+                                <p>Download Pinterest images and videos</p>
+                                <span class="tool-version">v1.0.0</span>
+                            </div>
+                            <div class="tool-status available" id="pinterest-tool-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="tool-actions">
+                                <button class="btn-primary compact" data-action="launch-pinterest-downloader" data-permission="pinterest_downloader">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="tool-item" data-tool="facebook-downloader" data-permission="facebook_downloader">
+                            <div class="tool-icon">
+                                <i class="fab fa-facebook"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h3>Facebook Downloader</h3>
+                                <p>Download Facebook videos and content</p>
+                                <span class="tool-version">v1.0.0</span>
+                            </div>
+                            <div class="tool-status available" id="facebook-tool-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="tool-actions">
+                                <button class="btn-primary compact" data-action="launch-facebook-downloader" data-permission="facebook_downloader">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module UI Container -->
+                <section class="content-section" id="module-ui-section" style="display: none;">
+                    <div id="module-ui-content"></div>
+                </section>
+
+                <!-- User Management Section -->
+                <section class="content-section" id="user-management-section">
+                    <div class="section-header">
+                        <h1>User Management</h1>
+                        <p>Manage users, roles, and access control</p>
+                        <div class="header-actions">
+                            <button class="btn-primary" id="add-user-btn">
+                                <i class="fas fa-plus"></i>
+                                Add User
+                            </button>
+                            <button class="btn-import" id="batch-import-btn">
+                                <i class="fas fa-upload"></i>
+                                Batch Import
+                            </button>
+                            <button class="btn-secondary" id="export-users-btn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="user-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-users">0</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon active">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="active-users">0</h3>
+                                <p>Active Users</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon online">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="online-users">0</h3>
+                                <p>Online Now</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="suspicious-activities">0</h3>
+                                <p>Suspicious Activities</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="user-table-container">
+                        <div class="table-controls">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="user-search" placeholder="Search users...">
+                            </div>
+                            <div class="filter-controls">
+                                <select id="role-filter">
+                                    <option value="">All Roles</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="user">User</option>
+                                    <option value="moderator">Moderator</option>
+                                </select>
+                                <select id="status-filter">
+                                    <option value="">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="suspended">Suspended</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Bulk Actions Panel -->
+                        <div class="bulk-actions-panel" id="bulk-actions-panel" style="display: none;">
+                            <div class="bulk-actions-info">
+                                <span id="selected-count">0</span> user(s) selected
+                            </div>
+                            <div class="bulk-actions-controls">
+                                <div class="bulk-action-group">
+                                    <label for="bulk-role-select">Change Role:</label>
+                                    <select id="bulk-role-select" class="form-select">
+                                        <option value="">Select Role</option>
+                                        <option value="admin">Admin</option>
+                                        <option value="user">User</option>
+                                        <option value="moderator">Moderator</option>
+                                    </select>
+                                    <button class="btn btn-primary" id="apply-bulk-role">
+                                        <i class="fas fa-user-tag"></i>
+                                        Apply Role
+                                    </button>
+                                </div>
+                                <div class="bulk-action-group">
+                                    <label for="bulk-status-select">Change Status:</label>
+                                    <select id="bulk-status-select" class="form-select">
+                                        <option value="">Select Status</option>
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="suspended">Suspended</option>
+                                    </select>
+                                    <button class="btn btn-primary" id="apply-bulk-status">
+                                        <i class="fas fa-toggle-on"></i>
+                                        Apply Status
+                                    </button>
+                                </div>
+                                <div class="bulk-action-group">
+                                    <label for="bulk-permissions-select">Manage Permissions:</label>
+                                    <select id="bulk-permissions-action" class="form-select">
+                                        <option value="">Select Action</option>
+                                        <option value="add">Add Permissions</option>
+                                        <option value="remove">Remove Permissions</option>
+                                        <option value="replace">Replace All Permissions</option>
+                                    </select>
+                                    <button class="btn btn-primary" id="apply-bulk-permissions">
+                                        <i class="fas fa-key"></i>
+                                        Manage Permissions
+                                    </button>
+                                </div>
+                                <div class="bulk-action-group">
+                                    <button class="btn btn-danger" id="bulk-delete-users">
+                                        <i class="fas fa-trash"></i>
+                                        Delete Selected
+                                    </button>
+                                    <button class="btn btn-secondary" id="clear-selection">
+                                        <i class="fas fa-times"></i>
+                                        Clear Selection
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="user-table" id="user-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all-users"></th>
+                                        <th>Actions</th>
+                                        <th>Email</th>
+                                        <th>Nama Lengkap</th>
+                                        <th>Batch</th>
+                                        <th>Role</th>
+                                        <th>Permissions</th>
+                                        <th>Password</th>
+                                        <th>Device ID</th>
+                                        <th>Device Binding</th>
+                                        <th>Status</th>
+                                        <th>Last Login</th>
+                                        <th>Session ID</th>
+                                        <th>IP Address</th>
+                                        <th>Created Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="user-table-body">
+                                    <!-- User data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-pagination">
+                            <div class="pagination-info">
+                                Showing <span id="showing-start">0</span> to <span id="showing-end">0</span> of <span id="total-entries">0</span> entries
+                            </div>
+                            <div class="pagination-controls">
+                                <button class="btn-pagination" id="prev-page" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <span class="page-numbers" id="page-numbers"></span>
+                                <button class="btn-pagination" id="next-page" disabled>
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section class="content-section" id="settings-section">
+                    <div class="section-header">
+                        <h1>Settings</h1>
+                        <p>Configure your preferences</p>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card" data-permission="user_preferences">
+                            <div class="setting-header">
+                                <h3>User Preferences</h3>
+                                <p>Manage your account and preferences</p>
+                            </div>
+                            <div class="setting-content">
+                                <div class="form-group">
+                                    <label for="pref-username">Username</label>
+                                    <input type="text" id="pref-username" class="form-input" placeholder="Enter username">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pref-email">Email</label>
+                                    <input type="email" id="pref-email" class="form-input" placeholder="Enter email">
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="pref-notifications" checked>
+                                        <span class="checkmark"></span>
+                                        Enable notifications
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pref-language">Language</label>
+                                    <select id="pref-language" class="form-select">
+                                        <option value="en">English</option>
+                                        <option value="id">Bahasa Indonesia</option>
+                                        <option value="es">Español</option>
+                                        <option value="fr">Français</option>
+                                        <option value="de">Deutsch</option>
+                                        <option value="zh">中文</option>
+                                        <option value="ja">日本語</option>
+                                        <option value="ko">한국어</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-card" data-permission="application_settings">
+                            <div class="setting-header">
+                                <h3>Application Settings</h3>
+                                <p>Configure application behavior</p>
+                            </div>
+                            <div class="setting-content">
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="auto-launch">
+                                        <span class="checkmark"></span>
+                                        Auto-launch on startup
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="minimize-tray">
+                                        <span class="checkmark"></span>
+                                        Minimize to system tray
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label for="theme">Theme</label>
+                                    <select id="theme" class="form-select">
+                                        <option value="dark">Dark</option>
+                                        <option value="light">Light</option>
+                                        <option value="auto">Auto</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Update Section -->
+                                <div class="form-group update-section">
+                                    <label class="section-label">
+                                        <i class="fas fa-download"></i>
+                                        Application Updates
+                                    </label>
+                                    <div class="update-info">
+                                        <div class="version-display">
+                                            <span class="version-label">Current Version:</span>
+                                            <span id="current-version" class="version-number">Loading...</span>
+                                        </div>
+                                        <div class="update-controls">
+                                            <button id="check-updates-btn" class="btn btn-primary btn-sm">
+                                                <i class="fas fa-search"></i>
+                                                Check for Updates
+                                            </button>
+                                            <button id="download-update-btn" class="btn btn-secondary btn-sm" style="display: none;">
+                                                <i class="fas fa-download"></i>
+                                                Download Update
+                                            </button>
+                                            <button id="install-update-btn" class="btn btn-success btn-sm" style="display: none;">
+                                                <i class="fas fa-rocket"></i>
+                                                Install & Restart
+                                            </button>
+                                            <button id="cancel-update-btn" class="btn btn-danger btn-sm" style="display: none;">
+                                                <i class="fas fa-times"></i>
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div id="update-status" class="update-status" style="display: none;">
+                                        <div class="status-message"></div>
+                                        <div class="progress-container" style="display: none;">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 0%;"></div>
+                                            </div>
+                                            <div class="progress-text">0%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Login Modal -->
+        <div class="modal" id="login-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">
+                        <i class="fas fa-sign-in-alt"></i>
+                        User Login
+                    </h2>
+                    <button class="modal-close" id="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="login-info">
+                        <p class="text-muted">
+                            <i class="fas fa-info-circle"></i>
+                            Please login with your registered account to access KaDeDe Toolkit features.
+                        </p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username" class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input type="email" id="login-username" class="form-control" 
+                                   placeholder="Enter your registered email" required autocomplete="email">
+                            <div class="invalid-feedback" id="email-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="input-group">
+                                <input type="password" id="login-password" class="form-control" 
+                                       placeholder="Enter your password" required autocomplete="current-password">
+                                <div class="input-group-append">
+                                    <button type="button" class="btn-toggle-password" id="toggle-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback" id="password-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" id="remember-me" class="form-check-input">
+                                <label for="remember-me" class="form-check-label">
+                                    Remember me for 30 days
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancel-login">
+                                <i class="fas fa-times"></i>
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn-primary" id="login-submit">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span class="btn-text">Login</span>
+                                <span class="btn-loading" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Logging in...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="login-footer">
+                        <p class="text-muted text-center">
+                            <i class="fas fa-shield-alt"></i>
+                            Only registered users with valid roles can access this application.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add User Panel -->
+        <div class="user-panel" id="add-user-panel">
+            <div class="panel-overlay" id="add-user-overlay"></div>
+            <div class="panel-content">
+                <div class="panel-header">
+                    <h3>Add New User</h3>
+                    <button class="panel-close" id="close-add-user-panel">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="panel-body">
+                    <form class="user-form" id="add-user-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-email">Email *</label>
+                            <input type="email" id="user-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-password">Password *</label>
+                            <input type="password" id="user-password" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-fullname">Nama Lengkap *</label>
+                            <input type="text" id="user-fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-confirm-password">Konfirmasi Password *</label>
+                            <input type="password" id="user-confirm-password" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-batch">Batch</label>
+                            <input type="text" id="user-batch">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-role">Role *</label>
+                            <select id="user-role" required>
+                                <option value="">Select Role</option>
+                                <option value="admin">Admin</option>
+                                <option value="user">User</option>
+                                <option value="moderator">Moderator</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-device-id">Device ID</label>
+                            <input type="text" id="user-device-id" readonly>
+                            <small>Auto-generated on first login</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-status">Status</label>
+                            <select id="user-status">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Permissions / Akses yang Diberikan</label>
+                            
+                            <!-- Select All Option -->
+                            <div class="permission-select-all" onclick="toggleAllPermissions('add')">
+                                <input type="checkbox" id="add-select-all-permissions">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Pilih Semua Akses</span>
+                            </div>
+                            
+                            <!-- Tools Category -->
+                            <div class="permission-category">
+                                <div class="permission-category-title">
+                                    <i class="fas fa-tools"></i>
+                                    <span>Tools & Applications</span>
+                                </div>
+                                <div class="permissions-grid">
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-cloud-uploader" value="cloud_uploader">
+                                        <label for="perm-cloud-uploader">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            Cloud Uploader
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-instagram-downloader" value="instagram_downloader">
+                                        <label for="perm-instagram-downloader">
+                                            <i class="fab fa-instagram"></i>
+                                            Instagram Downloader
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-rewriter" value="rewriter">
+                                        <label for="perm-rewriter">
+                                            <i class="fas fa-edit"></i>
+                                            KaDeDe ReWriter
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-video-editor" value="video_editor">
+                                        <label for="perm-video-editor">
+                                            <i class="fas fa-video"></i>
+                                            Video Editor
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-text-to-image-generator" value="text_to_image_generator">
+                                        <label for="perm-text-to-image-generator">
+                                            <i class="fas fa-magic"></i>
+                                            Text to Image Generator
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-pinterest-downloader" value="pinterest_downloader">
+                                        <label for="perm-pinterest-downloader">
+                                            <i class="fab fa-pinterest"></i>
+                                            Pinterest Downloader
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-facebook-downloader" value="facebook_downloader">
+                                        <label for="perm-facebook-downloader">
+                                            <i class="fab fa-facebook"></i>
+                                            Facebook Downloader
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-my-tools" value="my_tools">
+                                        <label for="perm-my-tools">
+                                            <i class="fas fa-toolbox"></i>
+                                            My Tools
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Management Category -->
+                            <div class="permission-category">
+                                <div class="permission-category-title">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>Management & Settings</span>
+                                </div>
+                                <div class="permissions-grid">
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-user-management" value="user_management">
+                                        <label for="perm-user-management">
+                                            <i class="fas fa-users-cog"></i>
+                                            User Management
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-application-settings" value="application_settings">
+                                        <label for="perm-application-settings">
+                                            <i class="fas fa-cogs"></i>
+                                            Application Settings
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-user-preferences" value="user_preferences">
+                                        <label for="perm-user-preferences">
+                                            <i class="fas fa-user-cog"></i>
+                                            User Preferences
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-settings" value="settings">
+                                        <label for="perm-settings">
+                                            <i class="fas fa-cog"></i>
+                                            Settings Access
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-export-data" value="export_data">
+                                        <label for="perm-export-data">
+                                            <i class="fas fa-file-export"></i>
+                                            Export Data
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-import-users" value="import_users">
+                                        <label for="perm-import-users">
+                                            <i class="fas fa-file-import"></i>
+                                            Import Users
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="perm-view-logs" value="view_logs">
+                                        <label for="perm-view-logs">
+                                            <i class="fas fa-file-alt"></i>
+                                            View Logs
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle"></i>
+                                Pilih akses yang ingin diberikan kepada user ini. Admin memiliki semua akses secara otomatis.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-add-user">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Add User
+                        </button>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Batch Import Modal -->
+        <div id="batch-import-modal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3>Batch Import Users</h3>
+                    <button class="modal-close" id="close-batch-import-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="file-upload-area" id="file-upload-area">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="file-upload-text">
+                            <strong>Click to upload</strong> or drag and drop your CSV file here
+                        </div>
+                        <div class="file-upload-text">
+                            CSV format: Email, Full Name, Batch, Role, Permission, Status, Password
+                        </div>
+                        <input type="file" id="csv-file-input" class="file-upload-input" accept=".csv" />
+                    </div>
+                    
+                    <div class="upload-progress" id="upload-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="upload-status" id="upload-status">Uploading...</div>
+                    </div>
+                    
+
+                    
+                    <div class="modal-footer">
+                        <button type="button" id="cancel-batch-import" class="btn-secondary">Cancel</button>
+                        <button type="button" id="download-template" class="btn-secondary">
+                            <i class="fas fa-download"></i> Download Template
+                        </button>
+                        <button type="button" id="process-import" class="btn-primary" disabled>
+                            <i class="fas fa-check"></i> Import Users
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit User Panel -->
+        <div class="user-panel" id="edit-user-panel">
+            <div class="panel-overlay" id="edit-user-overlay"></div>
+            <div class="panel-content">
+                <div class="panel-header">
+                    <h3>Edit User</h3>
+                    <button class="panel-close" id="close-edit-user-panel">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="panel-body">
+                    <form class="user-form" id="edit-user-form">
+                    <input type="hidden" id="edit-user-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-user-email">Email *</label>
+                            <input type="email" id="edit-user-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-user-password">Password Baru</label>
+                            <input type="password" id="edit-user-password" placeholder="Kosongkan jika tidak ingin mengubah">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-user-fullname">Nama Lengkap *</label>
+                            <input type="text" id="edit-user-fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-user-confirm-password">Konfirmasi Password Baru</label>
+                            <input type="password" id="edit-user-confirm-password" placeholder="Kosongkan jika tidak ingin mengubah">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-user-batch">Batch</label>
+                            <input type="text" id="edit-user-batch">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-user-role">Role *</label>
+                            <select id="edit-user-role" required>
+                                <option value="admin">Admin</option>
+                                <option value="user">User</option>
+                                <option value="moderator">Moderator</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-user-device-id">Device ID</label>
+                            <input type="text" id="edit-user-device-id" readonly>
+                            <button type="button" id="reset-device-binding" class="btn-warning" style="margin-top: 5px; font-size: 12px; padding: 5px 10px;">
+                                <i class="fas fa-mobile-alt"></i> Reset Device Binding
+                            </button>
+                            <small class="text-muted" style="display: block; margin-top: 5px;">
+                                Reset akan mengizinkan user login dari device baru
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-user-status">Status</label>
+                            <select id="edit-user-status">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Permissions / Akses yang Diberikan</label>
+                            
+                            <!-- Select All Option -->
+                            <div class="permission-select-all" onclick="toggleAllPermissions('edit')">
+                                <input type="checkbox" id="edit-select-all-permissions">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Pilih Semua Akses</span>
+                            </div>
+                            
+                            <!-- Tools Category -->
+                            <div class="permission-category">
+                                <div class="permission-category-title">
+                                    <i class="fas fa-tools"></i>
+                                    <span>Tools & Applications</span>
+                                </div>
+                                <div class="permissions-grid">
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-cloud-uploader" value="cloud_uploader">
+                                        <label for="edit-perm-cloud-uploader">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            Cloud Uploader
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-instagram-downloader" value="instagram_downloader">
+                                        <label for="edit-perm-instagram-downloader">
+                                            <i class="fab fa-instagram"></i>
+                                            Instagram Downloader
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-rewriter" value="rewriter">
+                                        <label for="edit-perm-rewriter">
+                                            <i class="fas fa-edit"></i>
+                                            KaDeDe ReWriter
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-video-editor" value="video_editor">
+                                        <label for="edit-perm-video-editor">
+                                            <i class="fas fa-video"></i>
+                                            Video Editor
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-text-to-image-generator" value="text_to_image_generator">
+                                        <label for="edit-perm-text-to-image-generator">
+                                            <i class="fas fa-magic"></i>
+                                            Text to Image Generator
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-pinterest-downloader" value="pinterest_downloader">
+                                        <label for="edit-perm-pinterest-downloader">
+                                            <i class="fab fa-pinterest"></i>
+                                            Pinterest Downloader
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-facebook-downloader" value="facebook_downloader">
+                                        <label for="edit-perm-facebook-downloader">
+                                            <i class="fab fa-facebook"></i>
+                                            Facebook Downloader
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-my-tools" value="my_tools">
+                                        <label for="edit-perm-my-tools">
+                                            <i class="fas fa-toolbox"></i>
+                                            My Tools
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Management Category -->
+                            <div class="permission-category">
+                                <div class="permission-category-title">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>Management & Settings</span>
+                                </div>
+                                <div class="permissions-grid">
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-user-management" value="user_management">
+                                        <label for="edit-perm-user-management">
+                                            <i class="fas fa-users-cog"></i>
+                                            User Management
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-application-settings" value="application_settings">
+                                        <label for="edit-perm-application-settings">
+                                            <i class="fas fa-cogs"></i>
+                                            Application Settings
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-user-preferences" value="user_preferences">
+                                        <label for="edit-perm-user-preferences">
+                                            <i class="fas fa-user-cog"></i>
+                                            User Preferences
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-settings" value="settings">
+                                        <label for="edit-perm-settings">
+                                            <i class="fas fa-cog"></i>
+                                            Settings Access
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-export-data" value="export_data">
+                                        <label for="edit-perm-export-data">
+                                            <i class="fas fa-file-export"></i>
+                                            Export Data
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-import-users" value="import_users">
+                                        <label for="edit-perm-import-users">
+                                            <i class="fas fa-file-import"></i>
+                                            Import Users
+                                        </label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" id="edit-perm-view-logs" value="view_logs">
+                                        <label for="edit-perm-view-logs">
+                                            <i class="fas fa-file-alt"></i>
+                                            View Logs
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle"></i>
+                                Pilih akses yang ingin diberikan kepada user ini. Admin memiliki semua akses secara otomatis.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-edit-user">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulk Permissions Modal -->
+        <div class="modal" id="bulk-permissions-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="bulk-permissions-title">Manage Permissions for Selected Users</h2>
+                    <span class="close" id="close-bulk-permissions-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="bulk-permissions-info">
+                        <p>Action: <strong id="bulk-permissions-action-info"></strong></p>
+                        <p>Selected Users: <strong id="bulk-permissions-count-info">0</strong></p>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Select Permissions to Manage</label>
+                        
+                        <!-- Select All Option -->
+                        <div class="permission-select-all" onclick="toggleAllPermissions('bulk')">
+                            <input type="checkbox" id="bulk-select-all-permissions">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Select All Permissions</span>
+                        </div>
+                        
+                        <!-- Tools Category -->
+                        <div class="permission-category">
+                            <div class="permission-category-title">
+                                <i class="fas fa-tools"></i>
+                                <span>Tools & Applications</span>
+                            </div>
+                            <div class="permissions-grid">
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-cloud-uploader" value="cloud_uploader">
+                                    <label for="bulk-perm-cloud-uploader">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        Cloud Uploader
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-instagram-downloader" value="instagram_downloader">
+                                    <label for="bulk-perm-instagram-downloader">
+                                        <i class="fab fa-instagram"></i>
+                                        Instagram Downloader
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-rewriter" value="rewriter">
+                                    <label for="bulk-perm-rewriter">
+                                        <i class="fas fa-edit"></i>
+                                        KaDeDe ReWriter
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-video-editor" value="video_editor">
+                                    <label for="bulk-perm-video-editor">
+                                        <i class="fas fa-video"></i>
+                                        Video Editor
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-text-to-image-generator" value="text_to_image_generator">
+                                    <label for="bulk-perm-text-to-image-generator">
+                                        <i class="fas fa-magic"></i>
+                                        Text to Image Generator
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-pinterest-downloader" value="pinterest_downloader">
+                                    <label for="bulk-perm-pinterest-downloader">
+                                        <i class="fab fa-pinterest"></i>
+                                        Pinterest Downloader
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-facebook-downloader" value="facebook_downloader">
+                                    <label for="bulk-perm-facebook-downloader">
+                                        <i class="fab fa-facebook"></i>
+                                        Facebook Downloader
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-my-tools" value="my_tools">
+                                    <label for="bulk-perm-my-tools">
+                                        <i class="fas fa-toolbox"></i>
+                                        My Tools
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Management Category -->
+                        <div class="permission-category">
+                            <div class="permission-category-title">
+                                <i class="fas fa-cogs"></i>
+                                <span>Management & Settings</span>
+                            </div>
+                            <div class="permissions-grid">
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-user-management" value="user_management">
+                                    <label for="bulk-perm-user-management">
+                                        <i class="fas fa-users-cog"></i>
+                                        User Management
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-application-settings" value="application_settings">
+                                    <label for="bulk-perm-application-settings">
+                                        <i class="fas fa-cogs"></i>
+                                        Application Settings
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-user-preferences" value="user_preferences">
+                                    <label for="bulk-perm-user-preferences">
+                                        <i class="fas fa-user-cog"></i>
+                                        User Preferences
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-settings" value="settings">
+                                    <label for="bulk-perm-settings">
+                                        <i class="fas fa-cog"></i>
+                                        Settings Access
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-export-data" value="export_data">
+                                    <label for="bulk-perm-export-data">
+                                        <i class="fas fa-file-export"></i>
+                                        Export Data
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-import-users" value="import_users">
+                                    <label for="bulk-perm-import-users">
+                                        <i class="fas fa-file-import"></i>
+                                        Import Users
+                                    </label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="bulk-perm-view-logs" value="view_logs">
+                                    <label for="bulk-perm-view-logs">
+                                        <i class="fas fa-file-alt"></i>
+                                        View Logs
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle"></i>
+                            Select the permissions you want to add, remove, or replace for the selected users.
+                        </small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-bulk-permissions">Cancel</button>
+                        <button type="button" class="btn-primary" id="apply-bulk-permissions-action">
+                            <i class="fas fa-key"></i>
+                            Apply Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div class="notification" id="notification">
+            <div class="notification-content">
+                <i class="notification-icon"></i>
+                <span class="notification-message"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

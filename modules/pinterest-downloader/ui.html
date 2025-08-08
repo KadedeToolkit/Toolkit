@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinterest Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="pinterest-downloader-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.024-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.097.118.112.221.083.342-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-12C24.007 5.367 18.641.001 12.017.001z" fill="currentColor"/>
+                        </svg>
+                        <h1>Pinterest Downloader</h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tab-navigation">
+            <button class="tab-button active" data-tab="download">Download</button>
+            <button class="tab-button" data-tab="history">History</button>
+            <button class="tab-button" data-tab="settings">Settings</button>
+        </div>
+
+        <!-- Download Tab -->
+        <div id="download-tab" class="tab-pane active">
+            <!-- URL Input Section -->
+            <div class="input-section">
+                <div class="section-header">
+                    <h2>Pinterest URL Input</h2>
+                    <div class="input-type-selector">
+                        <button class="type-button active" data-type="single">Single URL</button>
+                        <button class="type-button" data-type="bulk">Bulk URLs</button>
+                    </div>
+                </div>
+
+                <!-- Single URL Input -->
+                <div id="single-input" class="input-container">
+                    <div class="url-input-group">
+                        <input type="text" id="singleUrl" placeholder="Paste Pinterest URL here (pin, board, user profile, or search)" class="url-input">
+                        <button id="pasteBtn" class="paste-btn" title="Paste from clipboard">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 3H14.82C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 3C12.55 3 13 3.45 13 4S12.55 5 12 5 11 4.55 11 4 11.45 3 12 3ZM19 19H5V5H7V7H17V5H19V19Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button id="clearSingleBtn" class="clear-btn" title="Clear URL">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button id="analyzeBtn" class="analyze-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" fill="currentColor"/>
+                            </svg>
+                            Analyze
+                        </button>
+                    </div>
+                    <div class="url-examples">
+                        <span>Examples:</span>
+                        <code>https://pinterest.com/pin/123456789/</code>
+                        <code>https://pinterest.com/username/board-name/</code>
+                        <code>https://pinterest.com/username/</code>
+                    </div>
+                </div>
+
+                <!-- Bulk URL Input -->
+                <div id="bulk-input" class="input-container" style="display: none;">
+                    <div class="bulk-controls">
+                        <button id="loadBulkFileBtn" class="control-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" fill="currentColor"/>
+                            </svg>
+                            Load File
+                        </button>
+                        <button id="pasteBulkBtn" class="control-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 3H14.82C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 3C12.55 3 13 3.45 13 4S12.55 5 12 5 11 4.55 11 4 11.45 3 12 3ZM19 19H5V5H7V7H17V5H19V19Z" fill="currentColor"/>
+                            </svg>
+                            Paste
+                        </button>
+                        <button id="clearBulkBtn" class="control-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" fill="currentColor"/>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+                    <textarea id="bulkUrls" placeholder="Paste multiple Pinterest URLs here (one per line)" rows="8"></textarea>
+                    <div class="bulk-info">
+                        <span id="urlCount">0 URLs</span>
+                        <button id="analyzeBulkBtn" class="analyze-btn" style="margin-left: 10px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" fill="currentColor"/>
+                            </svg>
+                            Analyze Bulk
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Preview Section -->
+            <div id="contentPreview" class="content-preview" style="display: none;">
+                <div class="section-header">
+                    <h2>Content Preview</h2>
+                    <div class="preview-controls">
+                        <button id="selectAllBtn" class="control-btn">Select All</button>
+                        <button id="deselectAllBtn" class="control-btn">Deselect All</button>
+                    </div>
+                </div>
+                <div class="preview-info">
+                    <div class="info-item">
+                        <span class="info-label">Type:</span>
+                        <span id="contentType">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Title:</span>
+                        <span id="contentTitle">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Items:</span>
+                        <span id="contentCount">0</span>
+                    </div>
+                </div>
+                <div id="previewContent" class="preview-content"></div>
+            </div>
+
+            <!-- Download Settings -->
+            <div class="download-settings">
+                <div class="section-header">
+                    <h2>Download Settings</h2>
+                </div>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="saveLocation">Save Location:</label>
+                        <div class="location-input-group">
+                            <input type="text" id="saveLocation" readonly placeholder="Select download folder">
+                            <button id="selectSaveLocationBtn" class="select-btn">Browse</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="imageQuality">Image Quality:</label>
+                        <select id="imageQuality">
+                            <option value="original">Original (Best Quality)</option>
+                            <option value="high">High (736px)</option>
+                            <option value="medium">Medium (474px)</option>
+                            <option value="low">Low (236px)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="skipExisting" checked>
+                            Skip existing files
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Controls -->
+            <div class="download-controls">
+                <button id="startDownloadBtn" class="download-btn primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" fill="currentColor"/>
+                    </svg>
+                    Start Download
+                </button>
+                <button id="stopDownloadBtn" class="download-btn secondary" style="display: none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18,18H6V6H18V18Z" fill="currentColor"/>
+                    </svg>
+                    Stop Download
+                </button>
+            </div>
+
+            <!-- Progress Section -->
+            <div id="progressSection" class="progress-section" style="display: none;">
+                <div class="progress-header">
+                    <h3>Download Progress</h3>
+                    <span id="progressText">0 / 0 (0%)</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div id="downloadQueue" class="download-queue"></div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="history-tab" class="tab-pane">
+            <div class="section-header">
+                <h2>Download History</h2>
+                <div class="history-controls">
+                    <button id="refreshHistoryBtn" class="control-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z" fill="currentColor"/>
+                        </svg>
+                        Refresh
+                    </button>
+                    <button id="exportCsvBtn" class="control-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" fill="currentColor"/>
+                        </svg>
+                        Export CSV
+                    </button>
+                    <button id="exportExcelBtn" class="control-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" fill="currentColor"/>
+                        </svg>
+                        Export Excel
+                    </button>
+                    <button id="clearHistoryBtn" class="control-btn danger">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" fill="currentColor"/>
+                        </svg>
+                        Clear History
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Filters -->
+            <div class="history-filters">
+                <div class="filter-group">
+                    <label for="statusFilter">Filter by Status:</label>
+                    <select id="statusFilter">
+                        <option value="all">All</option>
+                        <option value="completed">Completed</option>
+                        <option value="failed">Failed</option>
+                        <option value="pending">Pending</option>
+                        <option value="skipped">Skipped</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="dateFrom">From Date:</label>
+                    <input type="date" id="dateFrom">
+                </div>
+                <div class="filter-group">
+                    <label for="dateTo">To Date:</label>
+                    <input type="date" id="dateTo">
+                </div>
+                <div class="filter-group">
+                    <label for="historySearch">Search:</label>
+                    <input type="text" id="historySearch" placeholder="Search by title or URL">
+                </div>
+                <div class="filter-info">
+                    <span id="filterInfo">Showing 0 of 0 items</span>
+                </div>
+            </div>
+
+            <!-- History Table -->
+            <div class="history-table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Thumbnail</th>
+                            <th>Title</th>
+                            <th>URL</th>
+                            <th>File Size</th>
+                            <th>Download Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="7" class="no-data">No download history yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings-tab" class="tab-pane">
+            <div class="section-header">
+                <h2>Settings</h2>
+            </div>
+
+            <div class="settings-sections">
+                <!-- General Settings -->
+                <div class="settings-section">
+                    <h3>General Settings</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="defaultSaveLocation">Default Save Location:</label>
+                            <div class="location-input-group">
+                                <input type="text" id="defaultSaveLocation" readonly>
+                                <button id="selectDefaultLocationBtn" class="select-btn">Browse</button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label for="maxConcurrentDownloads">Max Concurrent Downloads:</label>
+                            <input type="number" id="maxConcurrentDownloads" min="1" max="10" value="3">
+                        </div>
+                        <div class="setting-item">
+                            <label for="downloadTimeout">Download Timeout (seconds):</label>
+                            <input type="number" id="downloadTimeout" min="10" max="300" value="30">
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="autoRetry" checked>
+                                Auto retry failed downloads
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label for="retryAttempts">Retry Attempts:</label>
+                            <input type="number" id="retryAttempts" min="1" max="5" value="3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Settings (Hidden - Not Implemented) -->
+                <div class="settings-section" style="display: none;">
+                    <h3>Download Settings</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="imageQuality">Image Quality:</label>
+                            <select id="imageQuality">
+                                <option value="original">Original (Highest Quality)</option>
+                                <option value="high" selected>High Quality (736px)</option>
+                                <option value="medium">Medium Quality (564px)</option>
+                                <option value="low">Low Quality (236px)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="filenameFormat">Filename Format:</label>
+                            <select id="filenameFormat">
+                                <option value="title" selected>Title + ID</option>
+                                <option value="id">ID Only</option>
+                                <option value="title_clean">Title Only (Clean)</option>
+                                <option value="custom">Custom Format</option>
+                            </select>
+                        </div>
+                        <div class="setting-item" id="customFilenameContainer" style="display: none;">
+                            <label for="customFilenamePattern">Custom Pattern:</label>
+                            <input type="text" id="customFilenamePattern" placeholder="{title}_{id}_{date}" title="Available variables: {title}, {id}, {date}, {board}, {user}">
+                            <small>Variables: {title}, {id}, {date}, {board}, {user}</small>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="createSubfolders" checked>
+                                Create subfolders by board/user
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label for="subfolderStructure">Subfolder Structure:</label>
+                            <select id="subfolderStructure">
+                                <option value="user_board" selected>User/Board</option>
+                                <option value="board_only">Board Only</option>
+                                <option value="user_only">User Only</option>
+                                <option value="date_user">Date/User</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="skipExisting" checked>
+                                Skip existing files
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div class="settings-section">
+                    <h3>Advanced Settings</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="userAgent">Custom User Agent:</label>
+                            <input type="text" id="userAgent" placeholder="Leave empty for default">
+                        </div>
+                        <div class="setting-item">
+                            <label for="requestDelay">Request Delay (ms):</label>
+                            <input type="number" id="requestDelay" min="0" max="5000" value="1000">
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="enableLogging" checked>
+                                Enable detailed logging
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="preserveMetadata">
+                                Preserve image metadata
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Actions -->
+                <div class="settings-actions">
+                    <button id="saveSettingsBtn" class="settings-btn primary">Save Settings</button>
+                    <button id="resetSettingsBtn" class="settings-btn secondary">Reset to Default</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load the script -->
+    <script src="script.js"></script>
+
+    <!-- Inline initialization script -->
+    <script>
+        console.log('=== PINTEREST UI.HTML INLINE SCRIPT EXECUTING ===');
+        console.log('Pinterest Downloader UI loaded');
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOMContentLoaded event fired in Pinterest ui.html');
+            
+            // Initialize Pinterest Downloader if the function exists
+            if (typeof window.initPinterestModule === 'function') {
+                try {
+                    window.initPinterestModule();
+                    console.log('Pinterest Downloader initialized successfully');
+                } catch (error) {
+                    console.error('Error initializing Pinterest Downloader:', error);
+                }
+            } else {
+                console.log('Pinterest Downloader initialization function not found, will be initialized by script.js');
+            }
+        });
+    </script>
+</body>
+</html>

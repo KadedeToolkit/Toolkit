@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaDeDe Video Editor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="video-editor-container">
+        <!-- Header -->
+        <header class="editor-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-video"></i>
+                    <h1>KaDeDe Video Editor</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-help" id="help-btn">
+                        <i class="fas fa-question-circle"></i>
+                        Help (F1)
+                    </button>
+                    <button class="btn btn-clear" id="clear-btn">
+                        <i class="fas fa-trash"></i>
+                        Clear (Ctrl+C)
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="editor-main">
+            <!-- File Selection Section -->
+            <section class="file-selection-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-folder-open"></i> File Selection</h2>
+                </div>
+                <div class="file-selection-content">
+                    <!-- Tab Navigation -->
+                    <div class="tab-navigation">
+                        <button class="tab-button active" data-tab="single">
+                            <i class="fas fa-file-video"></i>
+                            Single Video
+                        </button>
+                        <button class="tab-button" data-tab="batch">
+                            <i class="fas fa-folder"></i>
+                            Batch Video
+                        </button>
+                    </div>
+                    
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- Single Video Tab -->
+                        <div class="tab-panel active" id="single-tab">
+                            <div class="tab-description">
+                                <p><i class="fas fa-info-circle"></i> Process one video file at a time with precise control</p>
+                            </div>
+                            <div class="file-inputs">
+                                <div class="input-group">
+                                    <label>Select Video File:</label>
+                                    <div class="file-input-wrapper">
+                                        <input type="text" id="video-file-path" placeholder="No file selected" readonly>
+                                        <button class="btn btn-browse" id="browse-video-btn">
+                                            <i class="fas fa-folder-open"></i>
+                                            Browse (Ctrl+O)
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Output Folder:</label>
+                                    <div class="file-input-wrapper">
+                                        <input type="text" id="output-folder-path" placeholder="Select output folder" readonly>
+                                        <button class="btn btn-browse" id="browse-output-btn">
+                                            <i class="fas fa-folder-plus"></i>
+                                            Browse
+                                        </button>
+                                    </div>
+                             </div>
+                         </div>
+                     </div>
+                        
+                        <!-- Batch Video Tab -->
+                        <div class="tab-panel" id="batch-tab">
+                            <div class="tab-description">
+                                <p><i class="fas fa-info-circle"></i> Process multiple videos from a folder efficiently</p>
+                            </div>
+                            <div class="file-inputs">
+                                <div class="input-group">
+                                    <label>Select Video Folder:</label>
+                                    <div class="file-input-wrapper">
+                                        <input type="text" id="video-folder-path" placeholder="No folder selected" readonly>
+                                        <button class="btn btn-browse" id="browse-folder-btn">
+                                            <i class="fas fa-folder-open"></i>
+                                            Browse
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Output Folder:</label>
+                                    <div class="file-input-wrapper">
+                                        <input type="text" id="batch-output-folder-path" placeholder="Select output folder" readonly>
+                                        <button class="btn btn-browse" id="browse-batch-output-btn">
+                                            <i class="fas fa-folder-plus"></i>
+                                            Browse
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Video Operations Section -->
+            <section class="operations-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cogs"></i> Video Operations</h2>
+                </div>
+                <div class="operations-grid">
+                    <!-- Basic Operations -->
+                    <div class="operation-card" data-operation="basic-ops">
+                        <div class="operation-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="operation-content">
+                            <h3>Basic Operations</h3>
+                            <p>Essential video processing operations</p>
+                            <div class="option-row">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="check-metadata-option" name="operation" value="check-metadata">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Check Meta Data</span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="remove-metadata-option" name="operation" value="remove-metadata">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Remove Meta Data</span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="remove-audio-option" name="operation" value="remove-audio">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Remove Audio</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Audio -->
+                    <div class="operation-card" data-operation="add-audio">
+                        <div class="operation-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="operation-content">
+                            <h3>Add Audio</h3>
+                            <p>Replace or add audio track to video (MP3, WAV, AAC supported)</p>
+                            <div class="operation-options">
+                                <!-- Audio Source Type Selection (only visible in batch mode) -->
+                                <div class="audio-source-selector batch-only" id="audio-source-selector" style="display: none;">
+                                    <label>Audio Source:</label>
+                                    <div class="radio-group">
+                                        <label class="radio-container">
+                                            <input type="radio" name="audio-source-type" value="file" id="audio-source-file" checked>
+                                            <span class="radio-checkmark"></span>
+                                            <span class="radio-label"><i class="fas fa-music"></i> Single File</span>
+                                        </label>
+                                        <label class="radio-container">
+                                            <input type="radio" name="audio-source-type" value="folder" id="audio-source-folder">
+                                            <span class="radio-checkmark"></span>
+                                            <span class="radio-label"><i class="fas fa-folder"></i> Random from Folder</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Single Audio File Selection -->
+                                <div class="file-input-wrapper" id="audio-file-selection">
+                                    <input type="text" id="audio-file-path" placeholder="Select audio file" readonly>
+                                    <button class="btn btn-secondary" id="browse-audio-btn">
+                                        <i class="fas fa-music"></i>
+                                        Browse
+                                    </button>
+                                </div>
+                                
+                                <!-- Audio Folder Selection -->
+                                <div class="file-input-wrapper" id="audio-folder-selection" style="display: none;">
+                                    <input type="text" id="audio-folder-path" placeholder="Select audio folder" readonly>
+                                    <button class="btn btn-secondary" id="browse-audio-folder-btn">
+                                        <i class="fas fa-folder"></i>
+                                        Browse Folder
+                                    </button>
+                                </div>
+                                <div class="volume-controls">
+                                    <div class="volume-control">
+                                    <label><i class="fas fa-volume-up"></i> Added Audio Volume:</label>
+                                    <input type="range" id="added-audio-volume" min="0" max="2" step="0.1" value="1">
+                                    <span id="added-audio-volume-value">100%</span>
+                                </div>
+                                <div class="volume-control">
+                                    <label><i class="fas fa-video"></i> Original Video Audio Volume:</label>
+                                    <input type="range" id="original-audio-volume" min="0" max="2" step="0.1" value="1">
+                                    <span id="original-audio-volume-value">100%</span>
+                                </div>
+                                </div>
+                            </div>
+                            <div class="operation-checkbox">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="add-audio-option" name="operation" value="add-audio">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Enable Add Audio</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resize Aspect Ratio -->
+                    <div class="operation-card" data-operation="resize">
+                        <div class="operation-icon">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                        </div>
+                        <div class="operation-content">
+                            <h3>Resize Aspect Ratio</h3>
+                            <p>Change video dimensions while maintaining quality</p>
+                            <div class="operation-options">
+                                <div class="aspect-ratio-selector">
+                                    <label>Aspect Ratio:</label>
+                                    <select id="aspect-ratio-select">
+                                        <option value="custom">Custom</option>
+                                        <option value="16:9">16:9 (Landscape)</option>
+                                        <option value="9:16">9:16 (Portrait)</option>
+                                        <option value="1:1">1:1 (Square)</option>
+                                        <option value="4:5">4:5 (Portrait)</option>
+                                    </select>
+                                </div>
+                                <div class="resolution-presets" id="resolution-presets" style="display: none;">
+                                    <label>Resolution:</label>
+                                    <div class="preset-buttons" id="preset-buttons">
+                                        <!-- Dynamic buttons will be inserted here -->
+                                    </div>
+                                </div>
+                                <div class="dimension-inputs">
+                                    <input type="number" id="width-input" placeholder="Width" min="1">
+                                    <span class="dimension-separator">×</span>
+                                    <input type="number" id="height-input" placeholder="Height" min="1">
+                                </div>
+                            </div>
+                            <div class="operation-checkbox">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="resize-option" name="operation" value="resize">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Enable Resize</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overlay Video -->
+                    <div class="operation-card" data-operation="overlay">
+                        <div class="operation-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="operation-content">
+                            <h3>Overlay with Original Video</h3>
+                            <p>Add overlay video on top of main video with opacity control</p>
+                            <div class="operation-options">
+                                <!-- Overlay Source Type Selection (only visible in batch mode) -->
+                                <div class="overlay-source-selector batch-only" id="overlay-source-selector" style="display: none;">
+                                    <label>Overlay Source:</label>
+                                    <div class="radio-group">
+                                        <label class="radio-container">
+                                            <input type="radio" name="overlay-source-type" value="file" id="overlay-source-file" checked>
+                                            <span class="radio-checkmark"></span>
+                                            <span class="radio-label"><i class="fas fa-video"></i> Single File</span>
+                                        </label>
+                                        <label class="radio-container">
+                                            <input type="radio" name="overlay-source-type" value="folder" id="overlay-source-folder">
+                                            <span class="radio-checkmark"></span>
+                                            <span class="radio-label"><i class="fas fa-folder"></i> Random from Folder</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Single Overlay File Selection -->
+                                <div class="file-input-wrapper" id="overlay-file-selection">
+                                    <input type="text" id="overlay-file-path" placeholder="Select overlay video" readonly>
+                                    <button class="btn btn-secondary" id="browse-overlay-btn">
+                                        <i class="fas fa-video"></i>
+                                        Browse
+                                    </button>
+                                </div>
+                                
+                                <!-- Overlay Folder Selection -->
+                                <div class="file-input-wrapper" id="overlay-folder-selection" style="display: none;">
+                                    <input type="text" id="overlay-folder-path" placeholder="Select overlay folder" readonly>
+                                    <button class="btn btn-secondary" id="browse-overlay-folder-btn">
+                                        <i class="fas fa-folder"></i>
+                                        Browse Folder
+                                    </button>
+                                </div>
+                                <div class="opacity-control">
+                                    <label>Opacity:</label>
+                                    <input type="range" id="opacity-slider" min="0" max="1" step="0.1" value="0.5">
+                                    <span id="opacity-value">0.5</span>
+                                </div>
+                            </div>
+                            <div class="operation-checkbox">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="overlay-option" name="operation" value="overlay">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Enable Overlay</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Split Video -->
+                    <div class="operation-card" data-operation="split">
+                        <div class="operation-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="operation-content">
+                            <h3>Split Video</h3>
+                            <p>Divide video into segments of specified duration</p>
+                            <div class="operation-options">
+                                <div class="duration-input">
+                                    <input type="number" id="split-duration" placeholder="Duration in seconds" min="1">
+                                    <span>seconds</span>
+                                </div>
+                            </div>
+                            <div class="operation-checkbox">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="split-option" name="operation" value="split">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Enable Split Video</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extract to Images -->
+                    <div class="operation-card" data-operation="extract-images">
+                        <div class="operation-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <div class="operation-content">
+                            <h3>Extract Video to Images</h3>
+                            <p>Convert video frames to PNG images</p>
+                            <div class="operation-options">
+                                <div class="framerate-input">
+                                    <input type="number" id="frame-rate" placeholder="Frame rate" min="0.1" step="0.1" value="1">
+                                    <span>fps</span>
+                                </div>
+                            </div>
+                            <div class="operation-checkbox">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="extract-images-option" name="operation" value="extract-images">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Enable Extract Images</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Watermark -->
+                    <div class="operation-card" data-operation="watermark">
+                        <div class="operation-icon">
+                            <i class="fas fa-stamp"></i>
+                        </div>
+                        <div class="operation-content">
+                            <h3>Add Watermark</h3>
+                            <p>Add image or text watermark to video with position, size and opacity control</p>
+                            <div class="operation-options">
+                                <!-- Watermark Type Selection -->
+                                <div class="watermark-type-selector">
+                                    <label>Watermark Type:</label>
+                                    <div class="radio-group">
+                                        <label class="radio-container">
+                                            <input type="radio" name="watermark-type" value="image" id="watermark-type-image" checked>
+                                            <span class="radio-checkmark"></span>
+                                            <span class="radio-label"><i class="fas fa-image"></i> Image</span>
+                                        </label>
+                                        <label class="radio-container">
+                                            <input type="radio" name="watermark-type" value="text" id="watermark-type-text">
+                                            <span class="radio-checkmark"></span>
+                                            <span class="radio-label"><i class="fas fa-font"></i> Text</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Image Watermark Options -->
+                                <div class="watermark-image-options" id="watermark-image-options">
+                                    <div class="file-input-wrapper">
+                                        <input type="text" id="watermark-file-path" placeholder="Select watermark image" readonly>
+                                        <button class="btn btn-secondary" id="browse-watermark-btn">
+                                            <i class="fas fa-image"></i>
+                                            Browse
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Text Watermark Options -->
+                                <div class="watermark-text-options" id="watermark-text-options" style="display: none;">
+                                    <div class="text-input-group">
+                                        <label>Text:</label>
+                                        <input type="text" id="watermark-text" placeholder="Enter watermark text" maxlength="100">
+                                    </div>
+                                    <div class="text-style-controls">
+                                        <div class="text-control">
+                                            <label>Font Size:</label>
+                                            <input type="range" id="watermark-font-size" min="12" max="72" step="2" value="24">
+                                            <span id="watermark-font-size-value">24px</span>
+                                        </div>
+                                        <div class="text-control">
+                                            <label>Font Color:</label>
+                                            <input type="color" id="watermark-font-color" value="#ffffff">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Common Watermark Options -->
+                                <div class="watermark-common-options">
+                                    <div class="position-control">
+                                        <label>Position:</label>
+                                        <div class="position-options">
+                                            <label class="radio-option">
+                                                <input type="radio" name="watermark-position" value="top-left">
+                                                <span>Top Left</span>
+                                            </label>
+                                            <label class="radio-option">
+                                                <input type="radio" name="watermark-position" value="top-right">
+                                                <span>Top Right</span>
+                                            </label>
+                                            <label class="radio-option">
+                                                <input type="radio" name="watermark-position" value="bottom-left">
+                                                <span>Bottom Left</span>
+                                            </label>
+                                            <label class="radio-option">
+                                                <input type="radio" name="watermark-position" value="bottom-right" checked>
+                                                <span>Bottom Right</span>
+                                            </label>
+                                            <label class="radio-option">
+                                                <input type="radio" name="watermark-position" value="center">
+                                                <span>Center</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="size-control">
+                                        <label>Size (% of video width):</label>
+                                        <input type="range" id="watermark-size" min="5" max="50" step="1" value="15">
+                                        <span id="watermark-size-value">15%</span>
+                                    </div>
+                                    <div class="opacity-control">
+                                        <label>Opacity:</label>
+                                        <input type="range" id="watermark-opacity" min="0" max="1" step="0.1" value="0.7">
+                                        <span id="watermark-opacity-value">0.7</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="operation-checkbox">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="watermark-option" name="operation" value="watermark">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Enable Add Watermark</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section class="processing-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-play"></i> Processing</h2>
+                </div>
+                <div class="processing-content">
+                    <div class="process-controls">
+                        <button class="btn btn-success btn-large" id="start-processing">
+                            <i class="fas fa-play"></i>
+                            Start Processing (Ctrl+S)
+                        </button>
+                        <button class="btn btn-secondary" id="reset-settings">
+                            <i class="fas fa-undo"></i>
+                            Reset Settings
+                        </button>
+                        <button class="btn btn-danger" id="stop-processing" style="display: none;">
+                            <i class="fas fa-stop"></i>
+                            Stop Processing
+                        </button>
+                    </div>
+                    
+                    <div class="progress-container" id="progress-container" style="display: none;">
+                        <div class="progress-info">
+                            <span id="progress-text">Processing...</span>
+                            <span id="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="processing-details">
+                            <div class="detail-item">
+                                <span>Current File:</span>
+                                <span id="current-file">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Elapsed Time:</span>
+                                <span id="elapsed-time">00:00</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Estimated Time:</span>
+                                <span id="estimated-time">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-check-circle"></i> Results</h2>
+                </div>
+                <div class="results-content">
+                    <div class="results-summary">
+                        <div class="summary-item">
+                            <i class="fas fa-check text-success"></i>
+                            <span>Processed: <strong id="processed-count">0</strong></span>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-times text-error"></i>
+                            <span>Failed: <strong id="failed-count">0</strong></span>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Total Time: <strong id="total-time">00:00</strong></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Detailed Results -->
+                    <div class="results-details" id="results-content">
+                        <!-- This will be populated by displayResults() -->
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="open-output-folder">
+                            <i class="fas fa-folder-open"></i>
+                            Open Output Folder
+                        </button>
+                        <button class="btn btn-secondary" id="view-log">
+                            <i class="fas fa-file-alt"></i>
+                            View Log
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Help Modal -->
+        <div class="modal" id="help-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-question-circle"></i> Video Editor Help</h3>
+                    <button class="modal-close" id="help-modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-content">
+                        <h4>Supported Formats</h4>
+                        <ul>
+                            <li><strong>Input:</strong> MP4, AVI, MOV, MKV, WMV, FLV</li>
+                            <li><strong>Output:</strong> MP4 (default, maintains original quality)</li>
+                            <li><strong>Audio:</strong> MP3, WAV, AAC, M4A</li>
+                            <li><strong>Images:</strong> PNG, JPG, JPEG</li>
+                        </ul>
+                        
+                        <h4>Keyboard Shortcuts</h4>
+                        <ul>
+                            <li><kbd>Ctrl+O</kbd> - Open file browser</li>
+                            <li><kbd>Ctrl+S</kbd> - Start processing</li>
+                            <li><kbd>Ctrl+C</kbd> - Clear all selections</li>
+                            <li><kbd>F1</kbd> - Show this help guide</li>
+                        </ul>
+                        
+                        <h4>Tips</h4>
+                        <ul>
+                            <li>Always select an output folder before processing</li>
+                            <li>Use batch mode for processing multiple videos</li>
+                            <li>PNG format is recommended for watermarks</li>
+                            <li>Lower opacity values create more subtle effects</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

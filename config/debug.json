@@ -1,0 +1,7 @@
+{
+  "enableConsoleClearing": false,
+  "consoleCleanInterval": 1000,
+  "enableDevToolsDetection": false,
+  "enableSecurityMeasures": true,
+  "debugMode": true
+}

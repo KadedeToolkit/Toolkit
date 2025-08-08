@@ -1,0 +1,27 @@
+provider: github
+owner: KadedeToolkit
+repo: Toolkit
+publishAutoUpdate: true
+releaseType: release
+updaterCacheDirName: kadede-toolkit-updater
+
+# Optional: Configure update channels
+channels:
+  - latest
+  - beta
+  - alpha
+
+# Optional: Configure auto-download
+autoDownload: false
+autoInstallOnAppQuit: false
+
+# Optional: Configure request options
+requestHeaders:
+  Cache-Control: "no-cache"
+
+# Optional: Configure publish configuration
+publish:
+  provider: github
+  owner: KadedeToolkit
+  repo: Toolkit
+  releaseType: release

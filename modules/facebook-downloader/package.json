@@ -1,0 +1,42 @@
+{
+  "name": "facebook-downloader-puppeteer",
+  "version": "1.0.0",
+  "description": "Facebook Downloader with Puppeteer support for bypassing anti-bot protection",
+  "main": "facebook-downloader.js",
+  "scripts": {
+    "test": "node test-puppeteer.js",
+    "test-fixes": "node test-fixes.js",
+    "test-public": "node test-public-access.js",
+    "install-puppeteer": "npm install puppeteer puppeteer-extra puppeteer-extra-plugin-stealth",
+    "check-deps": "node -e \"console.log('Checking dependencies...'); try { require('puppeteer'); require('puppeteer-extra'); require('puppeteer-extra-plugin-stealth'); console.log('✅ All Puppeteer dependencies available'); } catch(e) { console.log('❌ Missing dependencies:', e.message); }\""
+  },
+  "keywords": [
+    "facebook",
+    "downloader",
+    "puppeteer",
+    "scraping",
+    "automation"
+  ],
+  "author": "KaDeDe Toolkit",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "puppeteer": "^21.11.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kadede/toolkit"
+  },
+  "bugs": {
+    "url": "https://github.com/kadede/toolkit/issues"
+  },
+  "homepage": "https://github.com/kadede/toolkit"
+}

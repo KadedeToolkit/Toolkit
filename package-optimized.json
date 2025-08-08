@@ -1,0 +1,120 @@
+{
+  "appId": "com.kadede.toolkit-launcher",
+  "productName": "KaDeDe Toolkit Launcher",
+  "icon": "assets/icon.png",
+  "compression": "maximum",
+  "directories": {
+    "output": "dist-optimized"
+  },
+  "files": [
+    "main.js",
+    "preload.js",
+    "renderer.js",
+    "index.html",
+    "firebase-*.js",
+    "firebase-config.json",
+    "assets/icon.png",
+    "assets/icon.ico",
+    "assets/css/**/*",
+    "modules/**/*",
+    "config/**/*",
+    "updater/**/*",
+    "scripts/update-manager.js",
+    "app-update.yml",
+    "node_modules/axios/**/*",
+    "node_modules/cheerio/**/*",
+    "node_modules/csv-stringify/**/*",
+    "node_modules/csv-writer/**/*",
+    "node_modules/electron-log/**/*",
+    "node_modules/electron-store/**/*",
+    "node_modules/electron-updater/**/*",
+    "node_modules/firebase-admin/**/*",
+    "node_modules/fluent-ffmpeg/**/*",
+    "node_modules/instagram-nodejs-without-api/**/*",
+    "node_modules/instagram-private-api/**/*",
+    "node_modules/instagram-url-direct/**/*",
+    "node_modules/instagram-web-api/**/*",
+    "node_modules/lodash/**/*",
+    "node_modules/moment/**/*",
+    "node_modules/node-fetch/**/*",
+    "node_modules/puppeteer/**/*",
+    "node_modules/sanitize-filename/**/*",
+    "node_modules/scraper-instagram/**/*",
+    "node_modules/uuid/**/*",
+    "node_modules/winston/**/*",
+    "node_modules/winston-daily-rotate-file/**/*",
+    "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme,HISTORY.md,CHANGELOG,AUTHORS,CONTRIBUTORS}",
+    "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples,demo,demos,doc,docs}",
+    "!**/node_modules/*/{*.d.ts,*.map,*.ts}",
+    "!**/node_modules/.bin",
+    "!**/node_modules/*/{.nyc_output,coverage,*.tgz}",
+    "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+    "!.editorconfig",
+    "!**/._*",
+    "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+    "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+    "!**/{appveyor.yml,.travis.yml,circle.yml}",
+    "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}",
+    "!dist/**",
+    "!dist-optimized/**",
+    "!build-output/**",
+    "!logs/**",
+    "!downloads/**",
+    "!Sample Plan/**",
+    "!docs/**",
+    "!**/*.blockmap",
+    "!**/builder-*.yml",
+    "!**/builder-*.yaml",
+    "!**/*.md",
+    "!.env*",
+    "!.eslint*",
+    "!.prettier*",
+    "!syntax_check.js",
+    "!detailed_syntax_check.js",
+    "!test-urls.txt"
+  ],
+  "extraFiles": [],
+  "extraResources": [
+    {
+      "from": "node_modules/@ffmpeg-installer",
+      "to": "ffmpeg-installer",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "node_modules/@ffprobe-installer",
+      "to": "ffprobe-installer",
+      "filter": ["**/*"]
+    }
+  ],
+  "asarUnpack": [
+    "node_modules/@ffmpeg-installer/**/*",
+    "node_modules/@ffprobe-installer/**/*"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "requestedExecutionLevel": "asInvoker"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "KaDeDe Toolkit",
+    "deleteAppDataOnUninstall": false,
+    "runAfterFinish": true,
+    "menuCategory": "Utilities"
+  },
+  "publish": {
+    "provider": "github",
+    "owner": "KadedeToolkit",
+    "repo": "Toolkit",
+    "releaseType": "release"
+  }
+}

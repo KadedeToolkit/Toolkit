@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="facebook-downloader-section" class="facebook-downloader">
+        <!-- Header -->
+        <div class="facebook-header">
+            <h2>
+                <i class="fab fa-facebook icon"></i>
+                Facebook Downloader
+            </h2>
+            <p>Download Facebook videos, photos, reels, and content with advanced features</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="download">
+                <i class="fas fa-download"></i>
+                Download
+            </button>
+            <button class="tab-btn" data-tab="history">
+                <i class="fas fa-history"></i>
+                History
+            </button>
+        </div>
+
+        <!-- Download Tab -->
+        <div id="download-tab" class="tab-content active">
+            <div class="download-container">
+                <!-- Input Methods -->
+                <div class="input-methods">
+                    <div class="method-tabs">
+                        <button class="method-btn active" data-method="single">
+                            <i class="fas fa-link"></i>
+                            Single URL
+                        </button>
+                        <button class="method-btn" data-method="batch">
+                            <i class="fas fa-list"></i>
+                            Batch URLs
+                        </button>
+                        <button class="method-btn" data-method="file">
+                            <i class="fas fa-file-upload"></i>
+                            Import File
+                        </button>
+                    </div>
+
+                    <!-- Single URL Input -->
+                    <div id="single-input" class="input-method active">
+                        <div class="url-input-group">
+                            <label for="facebook-url-input">Facebook Content URL</label>
+                            <div class="url-input-container">
+                                <input 
+                                    type="url" 
+                                    id="facebook-url-input" 
+                                    placeholder="Paste Facebook video/photo/reel URL here..."
+                                    autocomplete="off"
+                                >
+                                <i class="fab fa-facebook url-input-icon"></i>
+                            </div>
+                            <div class="input-actions">
+                                <button id="paste-single-url" class="btn-action" title="Paste from clipboard">
+                                    <i class="fas fa-paste"></i>
+                                    Paste
+                                </button>
+                                <button id="clear-single-url" class="btn-action" title="Clear input">
+                                    <i class="fas fa-times"></i>
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batch URL Input -->
+                    <div id="batch-input" class="input-method">
+                        <div class="batch-input-group">
+                            <label for="facebook-batch-urls">Batch URLs (one per line)</label>
+                            <textarea 
+                                id="facebook-batch-urls" 
+                                placeholder="Paste multiple Facebook URLs here, one per line..."
+                                rows="6"
+                            ></textarea>
+                            <div class="batch-actions">
+                                <div class="input-actions">
+                                    <button id="paste-batch-urls" class="btn-action" title="Paste from clipboard">
+                                        <i class="fas fa-paste"></i>
+                                        Paste
+                                    </button>
+                                    <button id="clear-batch-urls" class="btn-action" title="Clear all URLs">
+                                        <i class="fas fa-times"></i>
+                                        Clear
+                                    </button>
+                                </div>
+                                <div class="batch-info">
+                                    <span id="batch-count">0 URLs</span>
+                                    <button id="validate-batch" class="btn-secondary">
+                                        <i class="fas fa-check"></i>
+                                        Validate URLs
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Import -->
+                    <div id="file-input" class="input-method">
+                        <div class="file-import-group">
+                            <label>Import URLs from File</label>
+                            <div class="file-drop-zone" id="file-drop-zone">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop a text file here or click to browse</p>
+                                <p class="file-info">Supported formats: .txt, .csv</p>
+                                <input type="file" id="file-input-element" accept=".txt,.csv" hidden>
+                            </div>
+                            <div id="file-preview" class="file-preview"></div>
+                            <div class="file-actions" id="file-actions" style="display: none;">
+                                <button id="clear-import-file" class="btn-action" title="Clear imported file">
+                                    <i class="fas fa-times"></i>
+                                    Clear Import
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Options -->
+                <div class="download-options">
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <label for="facebook-content-type">Content Type</label>
+                            <select id="facebook-content-type">
+                                <option value="auto">Auto Detect</option>
+                                <option value="video">Video Only</option>
+                                <option value="photo">Photo Only</option>
+                                <option value="reel">Reel Only</option>
+                                <option value="all">All Content</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="facebook-quality-select">Quality</label>
+                            <select id="facebook-quality-select">
+                                <option value="HD">HD (High Definition)</option>
+                                <option value="SD">SD (Standard Definition)</option>
+                                <option value="auto">Auto (Best Available)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="facebook-format-select">Format</label>
+                            <select id="facebook-format-select">
+                                <option value="mp4">MP4</option>
+                                <option value="avi">AVI</option>
+                                <option value="mov">MOV</option>
+                                <option value="jpg">JPG (Photos)</option>
+                                <option value="png">PNG (Photos)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="use-puppeteer">
+                                <span class="checkmark"></span>
+                                Use Puppeteer (Better for restricted content)
+                            </label>
+                            <small class="help-text">
+                                Puppeteer uses a real browser to bypass Facebook's restrictions but is slower.
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Carousel Options -->
+                    <div class="carousel-options">
+                        <h4><i class="fas fa-images"></i> Carousel Options</h4>
+                        <div class="carousel-controls">
+                            <label class="checkbox-label">
+                                <input type="radio" name="carousel-mode" value="all" checked>
+                                <span class="checkmark"></span>
+                                Download all content from carousel
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="radio" name="carousel-mode" value="single">
+                                <span class="checkmark"></span>
+                                Download only first item from carousel
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="include-caption">
+                                <span class="checkmark"></span>
+                                Include caption/description
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- File Naming -->
+                    <div class="naming-options">
+                        <h4><i class="fas fa-tag"></i> File Naming</h4>
+                        <div class="naming-controls">
+                            <label class="checkbox-label">
+                                <input type="radio" name="naming-mode" value="id" checked>
+                                <span class="checkmark"></span>
+                                Use URL ID as filename
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="radio" name="naming-mode" value="custom">
+                                <span class="checkmark"></span>
+                                Custom prefix: 
+                                <input type="text" id="custom-prefix" placeholder="facebook_" class="inline-input">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Actions -->
+                <div class="download-actions">
+                    <button id="facebook-download-btn" class="download-btn primary">
+                        <i class="fas fa-download"></i>
+                        Start Download
+                    </button>
+                    <button id="facebook-pause-btn" class="download-btn secondary" disabled>
+                        <i class="fas fa-pause"></i>
+                        Pause
+                    </button>
+                    <button id="facebook-stop-btn" class="download-btn danger" disabled>
+                        <i class="fas fa-stop"></i>
+                        Stop
+                    </button>
+                </div>
+
+                <!-- Progress Section -->
+                <div id="facebook-progress-container" class="facebook-progress-container">
+                    <div class="progress-header">
+                        <h4><i class="fas fa-tasks"></i> Download Progress</h4>
+                        <div class="progress-stats">
+                            <span id="current-item">0</span> / <span id="total-items">0</span> items
+                        </div>
+                    </div>
+                    <div class="progress-details">
+                        <div class="progress-info">
+                            <span id="facebook-progress-text" class="progress-text">Ready to download...</span>
+                            <span id="facebook-progress-percent" class="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="facebook-progress-bar" class="progress-bar"></div>
+                        </div>
+                    </div>
+                    <div id="current-download-info" class="current-download-info"></div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="settings-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-cog icon"></i>
+                        Settings
+                    </h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Download Location</div>
+                                <div class="setting-description" id="facebook-download-path">Default download folder</div>
+                            </div>
+                            <div class="setting-control">
+                                <button id="facebook-browse-folder" class="btn-secondary">
+                                    <i class="fas fa-folder-open"></i>
+                                    Browse
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Download Log</div>
+                                <div class="setting-description">Generate detailed download log file</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="enable-logging" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="history-tab" class="tab-content">
+            <div class="history-container">
+                <!-- History Header -->
+                <div class="history-header">
+                    <h3 class="section-title">
+                        <i class="fas fa-history icon"></i>
+                        Download History
+                    </h3>
+                    <div class="history-actions">
+                        <button id="export-log" class="btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Export Log
+                        </button>
+                        <button id="sync-logs" class="btn-secondary">
+                            <i class="fas fa-sync-alt"></i>
+                            Sync Logs
+                        </button>
+                        <button id="facebook-clear-history" class="btn-danger">
+                            <i class="fas fa-trash"></i>
+                            Clear History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- History Filters -->
+                <div class="history-filters">
+                    <div class="filter-group">
+                        <label for="filter-type">Filter by Type:</label>
+                        <select id="filter-type">
+                            <option value="all">All Content</option>
+                            <option value="video">Videos</option>
+                            <option value="photo">Photos</option>
+                            <option value="reel">Reels</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-status">Filter by Status:</label>
+                        <select id="filter-status">
+                            <option value="all">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="failed">Failed</option>
+                            <option value="paused">Paused</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <input type="text" id="search-history" placeholder="Search in history...">
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="history-stats">
+                    <div class="stat-card">
+                        <div id="facebook-total-downloads" class="stat-number">0</div>
+                        <div class="stat-label">Total Downloads</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="facebook-successful-downloads" class="stat-number">0</div>
+                        <div class="stat-label">Successful</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="facebook-failed-downloads" class="stat-number">0</div>
+                        <div class="stat-label">Failed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="facebook-total-size" class="stat-number">0 MB</div>
+                        <div class="stat-label">Total Size</div>
+                    </div>
+                </div>
+
+                <!-- History List -->
+                <div id="facebook-history-list" class="facebook-history-list">
+                    <div class="no-history">
+                        <i class="fas fa-inbox"></i>
+                        <p>No downloads yet</p>
+                        <p class="sub-text">Your download history will appear here</p>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div id="history-pagination" class="pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

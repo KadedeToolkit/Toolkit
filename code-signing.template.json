@@ -1,0 +1,65 @@
+{
+  "_comment": "Template konfigurasi untuk code signing. Rename file ini menjadi 'code-signing.json' dan isi dengan data certificate yang valid.",
+  "_instructions": {
+    "step1": "Dapatkan code signing certificate dari Certificate Authority (CA) seperti DigiCert, Sectigo, atau Comodo",
+    "step2": "Export certificate ke format .p12 atau .pfx",
+    "step3": "Isi konfigurasi di bawah dengan path dan password certificate",
+    "step4": "Tambahkan konfigurasi ini ke package.json build section",
+    "step5": "Pastikan certificate file tidak di-commit ke repository (tambahkan ke .gitignore)"
+  },
+  "certificate": {
+    "certificateFile": "path/to/your/certificate.p12",
+    "certificatePassword": "your-certificate-password",
+    "certificateSubjectName": "Your Company Name",
+    "signingHashAlgorithms": ["sha256"],
+    "signDlls": true,
+    "rfc3161TimeStampServer": "http://timestamp.digicert.com",
+    "timeStampServer": "http://timestamp.digicert.com"
+  },
+  "packageJsonBuildConfig": {
+    "_comment": "Tambahkan konfigurasi ini ke package.json > build > win",
+    "win": {
+      "certificateFile": "path/to/your/certificate.p12",
+      "certificatePassword": "your-certificate-password",
+      "certificateSubjectName": "Your Company Name",
+      "signingHashAlgorithms": ["sha256"],
+      "signDlls": true,
+      "rfc3161TimeStampServer": "http://timestamp.digicert.com",
+      "timeStampServer": "http://timestamp.digicert.com",
+      "requestedExecutionLevel": "asInvoker"
+    }
+  },
+  "environmentVariables": {
+    "_comment": "Alternatif: gunakan environment variables untuk menyimpan informasi certificate",
+    "CSC_LINK": "path/to/your/certificate.p12",
+    "CSC_KEY_PASSWORD": "your-certificate-password",
+    "CSC_NAME": "Your Company Name"
+  },
+  "securityNotes": {
+    "important": [
+      "Jangan pernah commit certificate file atau password ke repository",
+      "Gunakan environment variables atau secure storage untuk production",
+      "Pastikan certificate masih valid dan tidak expired",
+      "Test signing process sebelum distribusi",
+      "Backup certificate file di tempat yang aman"
+    ],
+    "benefits": [
+      "Menghilangkan Windows SmartScreen warning",
+      "Meningkatkan kepercayaan user",
+      "Memverifikasi integritas aplikasi",
+      "Mencegah tampering/modifikasi",
+      "Required untuk distribusi enterprise"
+    ]
+  },
+  "alternativeOptions": {
+    "selfSigned": {
+      "description": "Untuk testing, bisa menggunakan self-signed certificate",
+      "command": "makecert -sv mykey.pvk -n \"CN=MyCompany\" mykey.cer -b 01/01/2023 -e 01/01/2025 -r",
+      "note": "Self-signed certificate akan tetap menampilkan warning di Windows"
+    },
+    "freeOptions": {
+      "description": "Beberapa CA menyediakan certificate gratis untuk open source projects",
+      "providers": ["Let's Encrypt (untuk web)", "SignPath (untuk open source)", "GitHub Actions (untuk public repos)"]
+    }
+  }
+}

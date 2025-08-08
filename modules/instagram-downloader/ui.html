@@ -1,0 +1,658 @@
+<!-- Instagram Downloader Module UI -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="instagram-downloader-container">
+    <div class="module-header">
+        <h3>Instagram Downloader</h3>
+        <p>Download posts, stories, reels, and profile content from Instagram</p>
+    </div>
+    
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+        <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="download">Download</button>
+            <button class="tab-btn" data-tab="history">History</button>
+            <button class="tab-btn" data-tab="settings">Settings</button>
+        </div>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+        <!-- Download Tab -->
+        <div class="tab-pane active" id="download-tab">
+             <!-- URL Type Selector -->
+             <div class="url-type-selector">
+                 <h4>Link Input Method</h4>
+                 <div class="type-buttons">
+                     <button class="type-btn active" data-type="bulk">
+                         <i class="fas fa-file-text"></i>
+                         Single Link & Bulk Import
+                     </button>
+                     <button class="type-btn" data-type="profile">
+                         <i class="fas fa-user"></i>
+                         Instagram Account
+                     </button>
+                 </div>
+             </div>
+
+             <!-- URL Input Section -->
+             <div class="url-input-section">
+                 <!-- Bulk Import Input -->
+                 <div class="input-method" id="bulk-input">
+                     <!-- Bulk Import Section -->
+                     <div class="bulk-import-section">
+                         <h5>URL Input</h5>
+                         <div class="input-group">
+                             <!-- bulk-file input removed - now using Electron file dialog -->
+                             <button class="btn btn-outline-secondary" id="load-bulk-file-btn">
+                             <i class="fas fa-file-upload"></i>
+                             Load TXT File
+                         </button>
+                         </div>
+                         <div class="bulk-textarea-container" style="margin-top: 10px;">
+                             <div class="textarea-with-buttons">
+                                 <textarea id="bulk-urls" placeholder="Paste Instagram URLs here (one per line for multiple URLs, or single URL)..." class="form-control" rows="5"></textarea>
+                                 <div class="textarea-buttons">
+                                     <button class="btn btn-outline-secondary btn-sm" id="paste-bulk-btn" title="Paste from clipboard">
+                                         <i class="fas fa-paste"></i>
+                                     </button>
+                                     <button class="btn btn-outline-danger btn-sm" id="clear-bulk-btn" title="Clear all URLs">
+                                         <i class="fas fa-trash"></i>
+                                     </button>
+                                     <!-- Test scroll button removed as requested -->
+                                     <!-- <button class="btn btn-outline-info btn-sm" id="test-scroll-btn" title="Test scroll with multiple URLs" onclick="addTestUrls()">
+                                         <i class="fas fa-vial"></i>
+                                     </button> -->
+                                 </div>
+                             </div>
+                         </div>
+                         
+                         <!-- URL Type Identification Display -->
+                         <div class="url-identification" id="url-identification" style="display: none; margin-top: 10px;">
+                             <h5>Detected Content Types:</h5>
+                             <div class="detected-urls" id="detected-urls">
+                                 <!-- URL types will be displayed here -->
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 
+                 <!-- Instagram Account Input -->
+                 <div class="input-method" id="profile-input" style="display: none;">
+                     <h5>Instagram Account URL</h5>
+                     <p>Enter an Instagram account URL to download all available public content from that profile.</p>
+                     <div class="input-group">
+                         <input type="text" id="instagram-profile-url" placeholder="https://www.instagram.com/username/" class="form-control">
+                         <button class="btn btn-outline-secondary" id="paste-profile-btn" title="Paste from clipboard">
+                             <i class="fas fa-paste"></i>
+                         </button>
+                     </div>
+                     <div class="profile-options" style="margin-top: 15px;">
+                         <h6>Download Options:</h6>
+                         <div class="limit-options" style="margin-top: 10px;">
+                            <label for="content-limit">Content Limit (0 = all):</label>
+                            <input type="number" id="content-limit" min="0" max="1000" value="50" class="form-control" style="width: 100px; display: inline-block; margin-left: 10px;">
+                        </div>
+                     </div>
+                     <button class="btn btn-primary" id="analyze-profile-btn" style="margin-top: 15px;">
+                         <i class="fas fa-search"></i> Analyze Profile
+                     </button>
+                     <div id="profile-analysis-status" style="margin-top: 10px;"></div>
+                     <!-- Content Preview - Only for profile analysis -->
+                     <div class="content-preview" id="content-preview-section" style="display: none;">
+                         <div class="preview-header">
+                             <h4>Content Preview</h4>
+                             <div class="preview-stats">
+                                 <span class="stat-item">
+                                     <i class="fas fa-image"></i>
+                                     <span id="preview-images">0</span> Images
+                                 </span>
+                                 <span class="stat-item">
+                                     <i class="fas fa-video"></i>
+                                     <span id="preview-videos">0</span> Videos
+                                 </span>
+                                 <span class="stat-item">
+                                     <i class="fas fa-clock"></i>
+                                     <span id="preview-duration">0s</span> Total
+                                 </span>
+                             </div>
+                         </div>
+                         <div class="preview-content" id="preview-content">
+                             <div class="preview-placeholder">
+                                 <i class="fas fa-search"></i>
+                                 <p>Analyze a profile to see content preview</p>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Download Options -->
+                 <div class="download-options" id="download-options-section">
+                     <h4>Download Options</h4>
+                     <div class="option-row">
+                         <label class="checkbox-label">
+                             <input type="checkbox" id="download-images" checked>
+                             <span class="checkmark"></span>
+                             Images
+                         </label>
+                         <label class="checkbox-label">
+                             <input type="checkbox" id="download-videos" checked>
+                             <span class="checkmark"></span>
+                             Videos
+                         </label>
+                         <label class="checkbox-label">
+                             <input type="checkbox" id="download-reels" checked>
+                             <span class="checkmark"></span>
+                             Reels
+                         </label>
+                         <label class="checkbox-label">
+                             <input type="checkbox" id="download-stories">
+                             <span class="checkmark"></span>
+                             Stories
+                         </label>
+                     </div>
+                     
+                     <h4>Carousel Options</h4>
+                     <div class="option-row">
+                         <label class="checkbox-label">
+                             <input type="radio" name="carousel-option" id="download-all-carousel" checked>
+                             <span class="checkmark"></span>
+                             Download all files in carousel
+                         </label>
+                         <label class="checkbox-label">
+                             <input type="radio" name="carousel-option" id="download-single-carousel">
+                             <span class="checkmark"></span>
+                             Download only first file in carousel
+                         </label>
+                     </div>
+                 </div>
+
+                 <!-- Time Range Filter -->
+                 <div class="time-filter" id="time-filter-section">
+                     <h4>Time Range Filter</h4>
+                     <div class="option-row">
+                         <div class="option-group">
+                             <label for="time-range-type">Filter Type:</label>
+                             <select id="time-range-type">
+                                 <option value="all" selected>All Content</option>
+                                 <option value="days">Last X Days</option>
+                                 <option value="months">Last X Months</option>
+                                 <option value="years">Last X Years</option>
+                                 <option value="custom">Custom Date Range</option>
+                             </select>
+                         </div>
+                         <div class="option-group" id="time-value-group" style="display: none;">
+                             <label for="time-value">Value:</label>
+                             <input type="number" id="time-value" min="1" max="365" value="30" class="form-control" style="width: 80px;">
+                         </div>
+                     </div>
+                     <div class="custom-date-range" id="custom-date-range" style="display: none; margin-top: 10px;">
+                         <div class="option-row">
+                             <div class="option-group">
+                                 <label for="start-date">From Date:</label>
+                                 <input type="date" id="start-date" class="form-control">
+                             </div>
+                             <div class="option-group">
+                                 <label for="end-date">To Date:</label>
+                                 <input type="date" id="end-date" class="form-control">
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Quality Settings -->
+                 <div class="quality-settings" id="quality-settings-section">
+                     <h4>Quality Settings</h4>
+                     <div class="option-row">
+                         <div class="option-group">
+                             <label for="image-quality">Image Quality:</label>
+                             <select id="image-quality">
+                                 <option value="high" selected>High</option>
+                                 <option value="medium">Medium</option>
+                                 <option value="low">Low</option>
+                             </select>
+                         </div>
+                         <div class="option-group">
+                             <label for="video-quality">Video Quality:</label>
+                             <select id="video-quality">
+                                 <option value="high">High (720p+)</option>
+                                 <option value="medium" selected>Medium (480p)</option>
+                                 <option value="low">Low (360p)</option>
+                             </select>
+                         </div>
+                     </div>
+                     <div class="option-row">
+                         <div class="option-group">
+                             <label for="image-format">Image Format:</label>
+                             <select id="image-format">
+                                 <option value="original" selected>Original Format</option>
+                                 <option value="jpg">Convert to JPG</option>
+                                 <option value="png">Convert to PNG</option>
+                             </select>
+                         </div>
+                         <div class="option-group">
+                             <label for="remove-metadata">Remove Metadata:</label>
+                             <select id="remove-metadata">
+                                 <option value="false" selected>Keep Metadata</option>
+                                 <option value="true">Remove Metadata</option>
+                             </select>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Save Location -->
+                 <div class="save-location" id="save-location-section">
+                     <h4>Save Location</h4>
+                     <div class="input-group">
+                         <input type="text" id="save-location" placeholder="Select download directory..." class="form-control" readonly>
+                         <button class="btn btn-outline-secondary" id="select-save-location-btn">
+                             <i class="fas fa-folder-open"></i>
+                             Browse
+                         </button>
+                     </div>
+                 </div>
+                 
+                 <!-- Action Buttons - Download and Stop aligned -->
+                 <div class="action-buttons-aligned" id="action-buttons-section">
+                     <div class="button-row">
+                         <button class="btn btn-success btn-lg" id="analyze-btn">
+                             <i class="fas fa-download"></i>
+                             Download URLs
+                         </button>
+                         <button class="btn btn-danger btn-lg" id="stop-btn" disabled>
+                             <i class="fas fa-stop"></i>
+                             Stop Download
+                         </button>
+                     </div>
+                     <div class="action-note" style="margin-top: 15px;">
+                         <i class="fas fa-info-circle"></i>
+                         Use "Download URLs" button to start downloading
+                     </div>
+                 </div>
+
+             </div>
+        </div>
+        </div>
+
+        <!-- History Tab -->
+        <div class="tab-pane" id="history-tab">
+            <div class="history-section">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> Download History</h3>
+                    <div class="history-controls">
+                        <button class="btn btn-outline-primary btn-sm" id="refresh-history-btn">
+                            <i class="fas fa-sync"></i>
+                            Refresh
+                        </button>
+                        <div class="export-buttons">
+                            <button class="btn btn-outline-success btn-sm" id="export-csv-btn">
+                                <i class="fas fa-file-csv"></i>
+                                Export CSV
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" id="export-excel-btn">
+                                <i class="fas fa-file-excel"></i>
+                                Export Excel
+                            </button>
+                        </div>
+                        <button class="btn btn-outline-danger btn-sm" id="clear-history-btn">
+                            <i class="fas fa-trash"></i>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="history-filters">
+                    <div class="filter-group">
+                        <label>Type</label>
+                        <select id="history-filter" class="form-control">
+                            <option value="all">All Types</option>
+                            <option value="image">Images</option>
+                            <option value="video">Videos</option>
+                            <option value="reel">Reels</option>
+                            <option value="story">Stories</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Date</label>
+                        <input type="date" id="history-date" class="form-control">
+                    </div>
+                    <div class="filter-group">
+                        <label>Search URL</label>
+                        <input type="text" id="history-search" placeholder="Search URLs..." class="form-control">
+                    </div>
+                    <div class="filter-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-outline-secondary" onclick="filterHistory()">
+                            <i class="fas fa-filter"></i>
+                            Filter
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Thumbnail</th>
+                                <th>URL</th>
+                                <th>Type</th>
+                                <th>Size</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                            <tr class="no-data">
+                                <td colspan="7">
+                                    <div class="no-data-message">
+                                        <i class="fas fa-history"></i>
+                                        <p>No download history yet</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-pane" id="settings-tab">
+            <div class="settings-section">
+                <!-- Settings Header -->
+                <div class="settings-header">
+                    <h3><i class="fas fa-cog"></i> Application Settings</h3>
+                    <p class="settings-description">Configure your Instagram Downloader preferences and login credentials.</p>
+                </div>
+                
+                <!-- Instagram Login Toggle Button -->
+                <div class="login-toggle-container">
+                    <button class="btn btn-outline-secondary" id="toggle-login-btn">
+                        <i class="fas fa-eye-slash"></i>
+                        Hide Login
+                    </button>
+                </div>
+                
+                <!-- Instagram Login Section -->
+                <div class="login-section">
+                    <div class="login-header">
+                        <h4><i class="fab fa-instagram"></i> Instagram Login</h4>
+                        <span class="login-status" id="login-status">Not logged in</span>
+                    </div>
+                    <div class="login-form" id="login-form">
+                        <div class="form-group">
+                            <input type="text" id="login-username" placeholder="Username or Email" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="login-password" placeholder="Password" class="form-control">
+                        </div>
+                        <div class="login-actions">
+                            <button class="btn btn-primary" id="instagram-login-btn">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Login
+                            </button>
+                            <button class="btn btn-secondary" id="logout-btn" style="display: none;">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" id="save-credentials-btn">
+                                <i class="fas fa-save"></i>
+                                Save
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" id="clear-credentials-btn">
+                                <i class="fas fa-trash"></i>
+                                Clear
+                            </button>
+                        </div>
+                        <div class="login-note">
+                            <i class="fas fa-info-circle"></i>
+                            Login required for private accounts and stories
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>General Settings</h3>
+                <div class="setting-group">
+                    <div class="setting-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="auto-organize" checked>
+                            <span class="checkmark"></span>
+                            Auto-organize downloads by date
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="preserve-metadata">
+                            <span class="checkmark"></span>
+                            Preserve original metadata
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="show-notifications" checked>
+                            <span class="checkmark"></span>
+                            Show download notifications
+                        </label>
+                    </div>
+                </div>
+                
+                <h3>Download Preferences</h3>
+                <div class="setting-group">
+                    <div class="setting-item">
+                        <label for="max-concurrent">Max concurrent downloads:</label>
+                        <select id="max-concurrent">
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="retry-attempts">Retry attempts:</label>
+                        <select id="retry-attempts">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3" selected>3</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Queue Management -->
+                <h3>Queue Management</h3>
+                <div class="setting-group">
+                    <div class="queue-header">
+                        <h4>Download Queue (<span id="queue-counter">0</span> items)</h4>
+                        <button class="btn btn-outline-danger btn-sm" id="clear-queue-btn">
+                            <i class="fas fa-trash"></i>
+                            Clear Queue
+                        </button>
+                    </div>
+                    <div class="queue-list" id="queue-list">
+                        <p class="text-muted">No items in queue</p>
+                    </div>
+                </div>
+                
+                <!-- Profile Info Display -->
+                <div id="profile-info" class="profile-info-section" style="display: none;">
+                    <!-- Profile information will be displayed here -->
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    
+    <!-- Progress Section -->
+    <div class="progress-section">
+        <div class="progress-header">
+            <h4>Download Progress</h4>
+
+        </div>
+        
+        <div class="progress-container">
+            <div class="overall-progress">
+                <div class="progress-info">
+                    <span class="progress-label">Overall Progress</span>
+                    <span class="progress-percentage" id="overall-percentage">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overall-progress"></div>
+                </div>
+                <div class="progress-details">
+                    <span id="current-file">Ready to download</span>
+                    <span id="download-speed">0 KB/s</span>
+                </div>
+            </div>
+            
+            <div class="download-queue" id="download-queue">
+                <!-- Download items will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        console.log('=== UI.HTML INLINE SCRIPT EXECUTING ===');
+        console.log('Inline script in ui.html is running');
+        
+        // Essential functions for Instagram Downloader
+        window.testScriptExecution = true;
+        
+        // DOM element cache
+        if (!window.DOM_ELEMENTS) {
+            window.DOM_ELEMENTS = {
+                get bulkUrls() { return document.getElementById('bulk-urls'); },
+                get analyzeBtn() { return document.getElementById('analyze-btn'); },
+                get stopBtn() { return document.getElementById('stop-btn'); }
+            };
+        }
+        
+        // Show notification function
+        function showUINotification(type, title, message) {
+            if (typeof window.electronAPI !== 'undefined' && window.electronAPI.showNotification) {
+                window.electronAPI.showNotification(message, type);
+            }
+        }
+        
+        // Validate Instagram URL
+        function isValidInstagramUrl(url) {
+            const instagramPatterns = [
+                /^https?:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?/,
+                /^https?:\/\/(www\.)?instagram\.com\/[A-Za-z0-9_.]+\/?$/,
+                /^https?:\/\/(www\.)?instagram\.com\/stories\/[A-Za-z0-9_.]+\/[0-9]+\/?/
+            ];
+            return instagramPatterns.some(pattern => pattern.test(url));
+        }
+        
+        // Main analyze and download function
+        async function analyzeAndDownload() {
+            console.log('[FRONTEND] analyzeAndDownload function called - button clicked!');
+            console.log('[FRONTEND] Event listener is working correctly');
+            
+            const urlInput = window.DOM_ELEMENTS.bulkUrls;
+            if (!urlInput) {
+                console.log('[FRONTEND] URL input element not found');
+                showUINotification('error', 'Error', 'URL input element not found');
+                return;
+            }
+            
+            const urls = urlInput.value.trim();
+            console.log('[FRONTEND] URLs from input:', urls);
+            if (!urls) {
+                console.log('[FRONTEND] No URLs provided');
+                showUINotification('warning', 'No URL', 'Please enter an Instagram URL');
+                return;
+            }
+            
+            // Handle multiple URLs (split by newlines) or single URL
+            const urlList = urls.split('\n').map(url => url.trim()).filter(url => url.length > 0);
+            console.log('[FRONTEND] Parsed URL list:', urlList);
+            
+            if (urlList.length === 0) {
+                console.log('[FRONTEND] No valid URLs found after parsing');
+                showUINotification('warning', 'No Valid URLs', 'Please enter valid Instagram URLs');
+                return;
+            }
+            
+            // Validate Instagram URLs
+            const invalidUrls = urlList.filter(url => !isValidInstagramUrl(url));
+            if (invalidUrls.length > 0) {
+                console.log('[FRONTEND] Invalid URLs found:', invalidUrls);
+                showUINotification('error', 'Invalid URLs', `Invalid Instagram URLs: ${invalidUrls.join(', ')}`);
+                return;
+            }
+            
+            console.log('[FRONTEND] All URLs are valid, proceeding with analysis...');
+            
+            try {
+                // Call backend analysis
+                if (typeof window.electronAPI !== 'undefined' && window.electronAPI.moduleAction) {
+                    console.log('[FRONTEND] Calling electronAPI.moduleAction for analysis');
+                    const result = await window.electronAPI.moduleAction('instagram-downloader', 'analyze-url', {
+                        url: urlList[0], // For now, handle single URL
+                        urls: urlList
+                    });
+                    console.log('[FRONTEND] Analysis result:', result);
+                    
+                    if (result.success) {
+                        showUINotification('success', 'Analysis Complete', 'URL analysis completed successfully');
+                        // Start download immediately
+                        const downloadResult = await window.electronAPI.moduleAction('instagram-downloader', 'download-content', {
+                            urls: urlList
+                        });
+                        console.log('[FRONTEND] Download result:', downloadResult);
+                    } else {
+                        showUINotification('error', 'Analysis Failed', result.error || 'Failed to analyze URL');
+                    }
+                } else {
+                    console.log('[FRONTEND] electronAPI not available');
+                    showUINotification('error', 'Error', 'electronAPI not available');
+                }
+            } catch (error) {
+                console.error('[FRONTEND] Error in analyzeAndDownload:', error);
+                showUINotification('error', 'Error', `Error: ${error.message}`);
+            }
+        }
+        
+        // Note: Module initialization is handled by script.js
+        // The window.initInstagramModule function is defined in script.js
+        
+        // Initialize when DOM is loaded and Instagram Downloader elements are present
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOMContentLoaded event fired in ui.html inline script');
+            
+            // Only initialize if we're in the Instagram Downloader module context
+            const instagramContainer = document.querySelector('.instagram-downloader-container');
+            if (!instagramContainer) {
+                return;
+            }
+            
+            // Set default input method to bulk (single link & bulk import)
+            try {
+                const bulkInput = document.getElementById('bulk-input');
+                const bulkBtn = document.querySelector('.type-btn[data-type="bulk"]');
+                
+                if (bulkInput && bulkBtn) {
+                    bulkInput.style.display = 'block';
+                    bulkBtn.classList.add('active');
+                }
+            } catch (error) {
+                console.error('Error initializing Instagram Downloader:', error);
+            }
+        });
+    </script>
+    
+    <!-- Include the main script for Instagram Downloader functionality -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+logs/
+firebase-config.js
+firebase-admin-service.js
+firebase-service.js
+install-firebase.js
+copy-firebase-deps.js
+*.json
+*.md
+*.txt

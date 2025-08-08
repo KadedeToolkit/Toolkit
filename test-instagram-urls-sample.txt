@@ -1,0 +1,13 @@
+https://www.instagram.com/p/ABC123/
+https://www.instagram.com/reel/DEF456/
+https://www.instagram.com/stories/username/789/
+https://www.instagram.com/tv/GHI012/
+
+# Some invalid URLs for testing
+https://youtube.com/watch?v=123
+https://facebook.com/post/456
+invalid-url-text
+
+# More valid Instagram URLs
+https://www.instagram.com/p/JKL345/
+https://instagram.com/reel/MNO678/
